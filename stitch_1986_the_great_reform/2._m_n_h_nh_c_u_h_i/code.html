@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>1986: THE GREAT REFORM - Trivia Phase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&amp;family=Newsreader:wght@400&amp;family=Public+Sans:wght@700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#2f3133",
+                        "on-tertiary-fixed": "#410003",
+                        "inverse-on-surface": "#313030",
+                        "on-surface-variant": "#c5c6ca",
+                        "surface-variant": "#353435",
+                        "surface-bright": "#3a3939",
+                        "secondary": "#d8c4a2",
+                        "inverse-primary": "#5d5e61",
+                        "on-surface": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "surface-tint": "#c6c6c9",
+                        "primary-container": "#1a1c1e",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#241a05",
+                        "on-primary-fixed-variant": "#454749",
+                        "on-tertiary": "#690007",
+                        "on-secondary-container": "#c9b695",
+                        "secondary-fixed-dim": "#d8c4a2",
+                        "surface": "#141313",
+                        "surface-container": "#201f1f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary": "#3b2f17",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8f9194",
+                        "surface-dim": "#141313",
+                        "on-tertiary-fixed-variant": "#92030f",
+                        "secondary-container": "#55472d",
+                        "tertiary": "#ffb4ac",
+                        "primary-fixed-dim": "#c6c6c9",
+                        "tertiary-fixed": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#ea4b44",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353435",
+                        "on-secondary-fixed-variant": "#52452b",
+                        "background": "#141313",
+                        "outline-variant": "#44474a",
+                        "primary-fixed": "#e2e2e5",
+                        "primary": "#c6c6c9",
+                        "tertiary-container": "#410003",
+                        "on-primary-container": "#838486",
+                        "on-primary-fixed": "#1a1c1e",
+                        "secondary-fixed": "#f5e0bd"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        unit: "4px",
+                        "stack-loose": "32px",
+                        "stack-tight": "8px",
+                        "margin-page": "48px",
+                        "gutter-dossier": "24px"
+                    },
+                    fontFamily: {
+                        "stamp-lg": ["Public Sans"],
+                        "document-body": ["Newsreader"],
+                        "button-label": ["Public Sans"],
+                        "terminal-data": ["Inter"]
+                    },
+                    fontSize: {
+                        "stamp-lg": ["40px", { lineHeight: "1.1", letterSpacing: "0.1em", fontWeight: "900" }],
+                        "document-body": ["18px", { lineHeight: "1.6", letterSpacing: "-0.01em", fontWeight: "400" }],
+                        "button-label": ["16px", { lineHeight: "1.0", letterSpacing: "0.02em", fontWeight: "700" }],
+                        "terminal-data": ["14px", { lineHeight: "1.4", letterSpacing: "0.05em", fontWeight: "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .paper-texture {
+            background-color: #d8c4a2;
+            background-image: radial-gradient(#c5c6ca 1px, transparent 1px);
+            background-size: 8px 8px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2), 4px 4px 0px rgba(0,0,0,0.5);
+        }
+        .crt-glow {
+            text-shadow: 0 0 5px rgba(198, 198, 201, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-hidden flex flex-col font-document-body antialiased">
+<!-- Atmospheric Overlay -->
+<div class="fixed inset-0 z-0 bg-[url('https://images.unsplash.com/photo-1541336318489-083c7a057b11?auto=format&amp;fit=crop&amp;q=80&amp;w=2000')] bg-cover bg-center opacity-20 blur-sm" data-alt="Dark, blurred 1980s government office background with wooden desk, manila folders, and faint lamp light, evoking bureaucratic tension."></div>
+<div class="fixed inset-0 z-0 bg-background/80"></div>
+<div class="fixed inset-0 z-0 noise-bg"></div>
+<div class="fixed inset-0 z-0 scanlines opacity-50"></div>
+<!-- Top Navigation (Web) -->
+<header class="hidden md:flex fixed top-0 w-full z-50 justify-between items-center px-6 h-16 bg-zinc-950/80 backdrop-blur-xl border-b-2 border-emerald-900/50 shadow-[0_4px_0_0_rgba(0,0,0,1)] font-mono tracking-tighter uppercase text-emerald-500">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]">1986: THE GREAT REFORM</span>
+</div>
+<nav class="flex gap-8">
+<a class="text-emerald-900 hover:text-emerald-600 hover:bg-emerald-900/20 transition-colors px-2 py-1" href="#">ARCHIVE</a>
+<a class="text-emerald-900 hover:text-emerald-600 hover:bg-emerald-900/20 transition-colors px-2 py-1" href="#">REPORTS</a>
+<a class="text-emerald-900 hover:text-emerald-600 hover:bg-emerald-900/20 transition-colors px-2 py-1" href="#">SCOREBOARD</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hover:bg-emerald-900/20 transition-colors p-2 rounded">
+<span class="material-symbols-outlined text-emerald-500">settings</span>
+</button>
+<button class="hover:bg-emerald-900/20 transition-colors p-2 rounded">
+<span class="material-symbols-outlined text-emerald-500">terminal</span>
+</button>
+<img alt="Stitch in a nón lá mascot icon" class="w-8 h-8 rounded-full border border-emerald-500" data-alt="Stitch mascot icon wearing traditional Vietnamese conical hat." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7qKYSEgYJh_ytF4IzNQytfwEDmfOLisXQ6exFXHsNQNOs_t4CqVJi5KOfiWb3lx49pIu4DwIWUX5YJ4j1tFRj_wVGwFFp66fQALNMp5zQDlRx7qtrBLl6Olv_WRM_GgI1uBBu24eMcP65uzrk9po0uMW_-YT6aGKGaD3rsKCNNXph6tamL34jy2sJkEh124RRuzOfvwNzHO0AIAfd2HpwOR7QHMWyty0IZi1Ii9pC5FXRPEg8Zn-JsiNdt1xQMuxpA_UMvPB0kzXA"/>
+</div>
+</header>
+<!-- Side Navigation (Web) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full flex-col pt-20 w-64 border-r-4 shadow-[8px_0_0_0_rgba(0,0,0,0.2)] border-stone-800 bg-stone-900 text-red-500 font-serif italic z-40">
+<div class="p-6 border-b border-stone-800 mb-4">
+<div class="flex items-center gap-4 mb-2">
+<img alt="Stitch mascot wearing a traditional conical hat" class="w-12 h-12 rounded bg-stone-800 p-1 border border-stone-700" data-alt="Official bureau emblem or mascot icon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrwITHrl0-0jtdYg50BxXMkrcJt9UhUPe43eXEO9nhuq0474fiZJbmAIfdTPQJizshjX7XiTv2F2vI4LNTOB7O2NscBNggCsFXXz2JODkkY4SzozS6ofZeAvmaIFA9CYllx3DdQpyc9lJCV3d54Cu-jrlFuBQDwpqYdwgRcQm0NEvJPB_rMBkrr2_LBBbRGKiHDXppA_YTJG8umHlFInzQ4Xzu6HrizvFhvJXGzcx8udNMpOfkS-0UwGSKluMveasMKP_bIhZ3ngXO"/>
+<div>
+<h2 class="text-xl font-bold text-stone-100">OFFICIAL BUREAU</h2>
+<p class="text-sm text-stone-400">SECTOR 1986-REFORM</p>
+</div>
+</div>
+<button class="w-full mt-4 bg-red-900 text-stone-100 py-2 border-2 border-red-700 hover:bg-red-800 transition-colors uppercase font-bold text-xs tracking-wider">EXECUTE DIRECTIVE</button>
+</div>
+<nav class="flex-1 flex flex-col">
+<a class="text-stone-400 p-4 hover:bg-stone-800 hover:skew-x-1 flex items-center gap-4 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>DASHBOARD</span>
+</a>
+<a class="bg-red-900 text-white rounded-none border-l-8 border-red-500 p-4 mb-2 flex items-center gap-4 scale-95 duration-75 translate-x-1" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span>TRIVIA</span>
+</a>
+<a class="text-stone-400 p-4 hover:bg-stone-800 hover:skew-x-1 flex items-center gap-4 transition-transform" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+<span>STRATEGY</span>
+</a>
+<a class="text-stone-400 p-4 hover:bg-stone-800 hover:skew-x-1 flex items-center gap-4 transition-transform" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span>RANKINGS</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-stone-800 p-4">
+<a class="text-stone-400 hover:bg-stone-800 hover:skew-x-1 flex items-center gap-4 p-2 transition-transform" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>LOGOUT</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 z-10 pt-16 md:pl-64 pb-20 md:pb-0 flex flex-col items-center justify-center p-margin-page relative">
+<!-- Analog Progress Meter (Fuse) -->
+<div class="w-full max-w-3xl mb-stack-loose relative top-2">
+<div class="flex justify-between items-end mb-unit font-terminal-data text-terminal-data text-primary crt-glow">
+<span>DIRECTIVE COUNTDOWN</span>
+<span class="text-tertiary">00:14</span>
+</div>
+<div class="h-4 bg-surface-container-high border-2 border-surface-variant rounded-sm overflow-hidden relative shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)]">
+<div class="absolute top-0 left-0 h-full bg-on-tertiary-fixed w-[70%] border-r-4 border-tertiary flex items-center justify-end pr-1">
+<div class="w-2 h-2 rounded-full bg-white animate-pulse shadow-[0_0_8px_4px_rgba(255,180,172,0.8)]"></div>
+</div>
+</div>
+<div class="text-xs text-outline font-terminal-data text-right mt-1">AUTHORIZATION EXPIRING</div>
+</div>
+<!-- The Dossier (Question) -->
+<div class="w-full max-w-3xl paper-texture text-on-secondary-fixed p-8 md:p-12 rotate-[1deg] mb-stack-loose relative z-20">
+<!-- Paperclip detail -->
+<div class="absolute -top-6 left-12 w-8 h-16 border-4 border-surface-container-high rounded-full border-b-0 rotate-12 shadow-[2px_4px_4px_rgba(0,0,0,0.5)] z-30"></div>
+<div class="border-b-2 border-on-secondary-fixed/20 pb-4 mb-6 flex justify-between items-center font-button-label text-button-label">
+<span class="uppercase tracking-widest text-on-secondary-fixed-variant">CONFIDENTIAL // MẬT</span>
+<span class="font-mono bg-on-secondary-fixed text-secondary px-2 py-1">DOC REF: 86-A4</span>
+</div>
+<h1 class="font-document-body text-document-body text-2xl md:text-3xl font-bold leading-relaxed mb-8 text-on-secondary-fixed">
+                "Năm 1986 đánh dấu sự kiện trọng đại nào của đất nước?"
+            </h1>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-tight">
+<!-- Choice A -->
+<button class="group flex items-center gap-4 bg-secondary-fixed border-2 border-on-secondary-fixed/40 p-4 text-left hover:bg-on-secondary hover:text-secondary transition-colors relative shadow-[4px_4px_0_rgba(0,0,0,0.3)] active:translate-y-1 active:translate-x-1 active:shadow-[0_0_0_rgba(0,0,0,0)]">
+<div class="w-10 h-10 rounded-full border-2 border-current flex items-center justify-center font-button-label text-button-label shrink-0 bg-surface-container text-primary group-hover:bg-tertiary-container group-hover:text-tertiary">
+                        A
+                    </div>
+<span class="font-document-body text-document-body leading-tight">Đại hội Đảng lần thứ VI: Khởi xướng công cuộc Đổi Mới.</span>
+</button>
+<!-- Choice B -->
+<button class="group flex items-center gap-4 bg-secondary-fixed border-2 border-on-secondary-fixed/40 p-4 text-left hover:bg-on-secondary hover:text-secondary transition-colors relative shadow-[4px_4px_0_rgba(0,0,0,0.3)] active:translate-y-1 active:translate-x-1 active:shadow-[0_0_0_rgba(0,0,0,0)]">
+<div class="w-10 h-10 rounded-full border-2 border-current flex items-center justify-center font-button-label text-button-label shrink-0 bg-surface-container text-primary group-hover:bg-tertiary-container group-hover:text-tertiary">
+                        B
+                    </div>
+<span class="font-document-body text-document-body leading-tight">Hoàn thành thống nhất đất nước về mặt nhà nước.</span>
+</button>
+<!-- Choice C -->
+<button class="group flex items-center gap-4 bg-secondary-fixed border-2 border-on-secondary-fixed/40 p-4 text-left hover:bg-on-secondary hover:text-secondary transition-colors relative shadow-[4px_4px_0_rgba(0,0,0,0.3)] active:translate-y-1 active:translate-x-1 active:shadow-[0_0_0_rgba(0,0,0,0)]">
+<div class="w-10 h-10 rounded-full border-2 border-current flex items-center justify-center font-button-label text-button-label shrink-0 bg-surface-container text-primary group-hover:bg-tertiary-container group-hover:text-tertiary">
+                        C
+                    </div>
+<span class="font-document-body text-document-body leading-tight">Gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN).</span>
+</button>
+<!-- Choice D -->
+<button class="group flex items-center gap-4 bg-secondary-fixed border-2 border-on-secondary-fixed/40 p-4 text-left hover:bg-on-secondary hover:text-secondary transition-colors relative shadow-[4px_4px_0_rgba(0,0,0,0.3)] active:translate-y-1 active:translate-x-1 active:shadow-[0_0_0_rgba(0,0,0,0)]">
+<div class="w-10 h-10 rounded-full border-2 border-current flex items-center justify-center font-button-label text-button-label shrink-0 bg-surface-container text-primary group-hover:bg-tertiary-container group-hover:text-tertiary">
+                        D
+                    </div>
+<span class="font-document-body text-document-body leading-tight">Bình thường hóa quan hệ ngoại giao với Hoa Kỳ.</span>
+</button>
+</div>
+<div class="mt-8 pt-4 border-t border-on-secondary-fixed/20 text-right opacity-50 font-terminal-data text-xs flex justify-end items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">fingerprint</span>
+                AUTHENTICATED COPY
+            </div>
+</div>
+</main>
+<!-- Bottom Navigation (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] bg-stone-950 border-t-4 border-black shadow-[0_-4px_10px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-stone-500 opacity-70 hover:opacity-100 hover:grayscale-0" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-black uppercase tracking-widest text-[10px] mt-1">BOOST</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-red-600 text-white ring-4 ring-red-900 scale-110 -translate-y-2 rounded-full w-16 h-16 shadow-[0_0_15px_rgba(220,38,38,0.5)]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">swords</span>
+<span class="font-black uppercase tracking-widest text-[10px] mt-1 hidden">ATTACK</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-500 opacity-70 hover:opacity-100 hover:grayscale-0" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-black uppercase tracking-widest text-[10px] mt-1">MARKET</span>
+</a>
+</nav>
+</body></html>

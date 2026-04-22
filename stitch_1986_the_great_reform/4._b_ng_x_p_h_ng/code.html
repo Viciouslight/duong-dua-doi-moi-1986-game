@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>1986: THE GREAT REFORM - Scoreboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#2f3133",
+                        "on-tertiary-fixed": "#410003",
+                        "inverse-on-surface": "#313030",
+                        "on-surface-variant": "#c5c6ca",
+                        "surface-variant": "#353435",
+                        "surface-bright": "#3a3939",
+                        "secondary": "#d8c4a2",
+                        "inverse-primary": "#5d5e61",
+                        "on-surface": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "surface-tint": "#c6c6c9",
+                        "primary-container": "#1a1c1e",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#241a05",
+                        "on-primary-fixed-variant": "#454749",
+                        "on-tertiary": "#690007",
+                        "on-secondary-container": "#c9b695",
+                        "secondary-fixed-dim": "#d8c4a2",
+                        "surface": "#141313",
+                        "surface-container": "#201f1f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary": "#3b2f17",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8f9194",
+                        "surface-dim": "#141313",
+                        "on-tertiary-fixed-variant": "#92030f",
+                        "secondary-container": "#55472d",
+                        "tertiary": "#ffb4ac",
+                        "primary-fixed-dim": "#c6c6c9",
+                        "tertiary-fixed": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#ea4b44",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353435",
+                        "on-secondary-fixed-variant": "#52452b",
+                        "background": "#141313",
+                        "outline-variant": "#44474a",
+                        "primary-fixed": "#e2e2e5",
+                        "primary": "#c6c6c9",
+                        "tertiary-container": "#410003",
+                        "on-primary-container": "#838486",
+                        "on-primary-fixed": "#1a1c1e",
+                        "secondary-fixed": "#f5e0bd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "stack-loose": "32px",
+                        "stack-tight": "8px",
+                        "margin-page": "48px",
+                        "gutter-dossier": "24px"
+                    },
+                    "fontFamily": {
+                        "stamp-lg": ["Public Sans"],
+                        "document-body": ["Newsreader"],
+                        "button-label": ["Public Sans"],
+                        "terminal-data": ["Inter"]
+                    },
+                    "fontSize": {
+                        "stamp-lg": ["40px", {"lineHeight": "1.1", "letterSpacing": "0.1em", "fontWeight": "900"}],
+                        "document-body": ["18px", {"lineHeight": "1.6", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "button-label": ["16px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "700"}],
+                        "terminal-data": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .crt-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .grain {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0.15;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            pointer-events: none;
+            z-index: 40;
+        }
+        .glow-text-green {
+            text-shadow: 0 0 8px rgba(74, 222, 128, 0.8), 0 0 12px rgba(74, 222, 128, 0.4);
+            color: #4ade80;
+        }
+        .glow-text-amber {
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.8), 0 0 12px rgba(251, 191, 36, 0.4);
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-document-body text-document-body min-h-screen relative overflow-x-hidden selection:bg-secondary selection:text-on-secondary">
+<!-- Atmospheric Decays -->
+<div class="fixed inset-0 crt-overlay pointer-events-none"></div>
+<div class="fixed inset-0 grain pointer-events-none"></div>
+<!-- Background Map (Blurred 1986 Vietnam Map) -->
+<div class="fixed inset-0 z-[-1] opacity-20 filter blur-sm">
+<img alt="Blurred vintage map background" class="w-full h-full object-cover mix-blend-luminosity" data-alt="Blurred vintage 1980s map of Vietnam with topographic details, muted earth tones, subtle grid lines, slightly distorted like an old CRT monitor display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtjeqNvkKnAUWWfUpJzHvmOUUMWEFi4tnKgERIinkR-OBtrwDS7COODOQL7AMwfPb_nP0xqpMtMvIymWhjnWbqMv403rE5OTkdTdhNzREx8DTvHPUXbnd7G1p_a0CDffDWSCXyduDatRnRGG81n8gSY_XDyIw0T2HO2RnUr3ynG-5SFDfQp7WcBA_EUWlTKqzJs8VoEzgx5SJPRYa5tAC7Mi_cuQlvYbZQ-XrhZGWKKLCKodRZPsCmsAEN5T2QV0HQ7adXiMXa6gMB"/>
+<div class="absolute inset-0 bg-background/80"></div>
+</div>
+<!-- Desktop Workspace Container -->
+<main class="max-w-7xl mx-auto px-6 py-20 relative z-10 flex flex-col gap-stack-loose min-h-screen justify-center items-center">
+<!-- Header / Terminal Promt -->
+<header class="w-full max-w-4xl flex flex-col items-start gap-stack-tight border-b-2 border-outline-variant pb-stack-tight">
+<h1 class="font-stamp-lg text-stamp-lg text-secondary drop-shadow-[2px_2px_0px_rgba(0,0,0,1)] uppercase tracking-widest">RANKINGS</h1>
+<div class="flex items-center gap-unit text-primary-container bg-secondary px-2 py-1 font-terminal-data text-terminal-data">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>SYS_STAT: LIVE_FEED_ACTIVE // SECTOR 1986 // GDP_INDEX</span>
+<span class="animate-pulse bg-primary-container w-2 h-4 inline-block ml-1"></span>
+</div>
+</header>
+<!-- Scoreboard Container (Glass Terminal) -->
+<section class="w-full max-w-4xl bg-surface-container/60 backdrop-blur-xl border-2 border-outline shadow-[8px_8px_0_0_rgba(20,19,19,1)] p-gutter-dossier flex flex-col gap-stack-tight relative overflow-hidden">
+<!-- Scanline purely decorative inside the box -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(0,255,0,0.02)_1px,transparent_1px)] bg-[size:100%_4px] pointer-events-none"></div>
+<!-- Table Header -->
+<div class="grid grid-cols-[80px_1fr_120px_150px] gap-4 pb-4 border-b border-outline-variant text-on-surface-variant font-terminal-data text-terminal-data uppercase tracking-widest">
+<div>RANK</div>
+<div>TEAM IDENTIFIER</div>
+<div class="text-right">GDP_VAL</div>
+<div class="text-right">STATUS</div>
+</div>
+<!-- Table Rows (6 Teams) -->
+<div class="flex flex-col gap-unit">
+<!-- Row 1: The Leader -->
+<div class="grid grid-cols-[80px_1fr_120px_150px] gap-4 items-center bg-surface-container-high/50 p-2 border-l-4 border-secondary shadow-[2px_2px_0px_rgba(0,0,0,0.5)] hover:-translate-y-1 transition-transform relative group">
+<div class="font-stamp-lg text-[24px] font-black text-secondary leading-none">01</div>
+<div class="flex items-center gap-4">
+<img alt="Team Mascot" class="w-10 h-10 object-cover border border-outline mix-blend-luminosity group-hover:mix-blend-normal transition-all grayscale group-hover:grayscale-0" data-alt="Small retro pixelated icon or simple 8-bit style illustration of a blue alien creature (Stitch) wearing a traditional Vietnamese conical hat (nón lá) against a dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFy61DM6CWNV1EBOv8SXZOc3o8KX6rUA7ZWXSRfHTshOVaG8ZZ2AJYYnf6HZ0H4AT5fmexQIGFehweZ6kml6L5d4fGfsL7893GyPMidI6qwnztJfwPBv4FTbR_2GkPi7kZxWkLJ6lG5wbJ8NibvrMXVgxHjY3RskvDWJvO32U_G6TR6FHjgLZ48Wr-sdW8gNXm0VHwDixU-p8Cz1Y5v7JDJ_6Z-7SBe91S2iIQ1cqsa9to9b9bnm116PnuAxijG2a4ow8jr8f8ytCF"/>
+<span class="font-button-label text-button-label text-on-surface tracking-wider uppercase">Alpha Collective</span>
+</div>
+<div class="text-right font-terminal-data text-[18px] glow-text-green font-bold">84,092</div>
+<div class="text-right font-terminal-data text-terminal-data text-secondary">OPTIMAL</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-[80px_1fr_120px_150px] gap-4 items-center p-2 border-l-4 border-transparent hover:bg-surface-container-high/30 transition-colors group">
+<div class="font-stamp-lg text-[20px] font-bold text-outline leading-none">02</div>
+<div class="flex items-center gap-4">
+<img alt="Team Mascot" class="w-8 h-8 object-cover border border-outline opacity-70 group-hover:opacity-100 grayscale transition-all" data-alt="Small retro pixelated icon or simple 8-bit style illustration of a blue alien creature (Stitch) wearing a traditional Vietnamese conical hat (nón lá) against a dark background, muted colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4lwJTG0m061klM7R94p06A_qGfWvTYKzcrR4MgocXxwcnCrXdzNOPhnd3dzl829q8Hs7cKfSeT6mKYvIXZ7vhL_TlmMCcqBKalvicadAXEqMtErtW7gTGFamm9vqQIL-5y8haOieiIIYCqw0-aDmJX1ww5oYx18-5h_BjVkSJzT3kKYc69Wbz-8MRlFBVHCkGnHBqd1zsBzmvWRT5hOOlDC8JCiIzS_U5fhLrgWO79fC7fKK8iMurSaaPC2tQKdyvjfv25D6jEjOz"/>
+<span class="font-button-label text-button-label text-on-surface-variant uppercase">Beta Syndicate</span>
+</div>
+<div class="text-right font-terminal-data text-[16px] glow-text-green opacity-90">79,104</div>
+<div class="text-right font-terminal-data text-terminal-data text-on-surface-variant">NOMINAL</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-[80px_1fr_120px_150px] gap-4 items-center p-2 border-l-4 border-transparent hover:bg-surface-container-high/30 transition-colors group">
+<div class="font-stamp-lg text-[20px] font-bold text-outline leading-none">03</div>
+<div class="flex items-center gap-4">
+<img alt="Team Mascot" class="w-8 h-8 object-cover border border-outline opacity-70 group-hover:opacity-100 grayscale transition-all" data-alt="Small retro pixelated icon or simple 8-bit style illustration of a blue alien creature (Stitch) wearing a traditional Vietnamese conical hat (nón lá) against a dark background, muted colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP5i0-R6B4NoosDlrLlOj9MPds1WYq2JESSYtUrBg9Cw3XdVc725t9JLsRlJibilKaPnPeS-zR6VxZjb7HgFZYqZoHowHcTatw6NnK2LAEb6jXNcCg_pxyKlAdcWrEqwpHn5zFjlv_ZoUmlD2cf8d47S-JOyiNUXdYKQFrma0XvNgTcbQ8ow8O__6ilSLDRJWXT9sc32fK3_qrFCfALcr-qH47lclJeCxRlDydHr8oCtRosMeeP5hNDoQvXr3cxHUmkj3f8rGcVm8K"/>
+<span class="font-button-label text-button-label text-on-surface-variant uppercase">Gamma Unit</span>
+</div>
+<div class="text-right font-terminal-data text-[16px] glow-text-green opacity-80">72,550</div>
+<div class="text-right font-terminal-data text-terminal-data text-on-surface-variant">NOMINAL</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-[80px_1fr_120px_150px] gap-4 items-center p-2 border-l-4 border-transparent hover:bg-surface-container-high/30 transition-colors group">
+<div class="font-stamp-lg text-[20px] font-bold text-outline leading-none">04</div>
+<div class="flex items-center gap-4">
+<img alt="Team Mascot" class="w-8 h-8 object-cover border border-outline opacity-70 group-hover:opacity-100 grayscale transition-all" data-alt="Small retro pixelated icon or simple 8-bit style illustration of a blue alien creature (Stitch) wearing a traditional Vietnamese conical hat (nón lá) against a dark background, muted colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1i-hMTXFuRFHft2i1pZGZQPzqcOjHxabLv7uLUTK7FtdIqDuJBJR0-971zvidnaI7OtBFtEaMA3yGfiamOkH1d_316xgDfviAWpR1mpl4quwoJcq4ZD-qEHOXTTp4XHKNMrYeOSwbinSKRQA4Bx3D00DTwONyWgapOaTAvA2zLpODYmQwUKyOQoAaUvbA-OzeloWp08KcsNKW2QC5AniK3LzShV7g2hIZGrPBePcriU7iD53ryVSieOEZW1I9tHNNZp8eyu1Gnc29"/>
+<span class="font-button-label text-button-label text-on-surface-variant uppercase">Delta Force</span>
+</div>
+<div class="text-right font-terminal-data text-[16px] glow-text-amber opacity-90">65,880</div>
+<div class="text-right font-terminal-data text-terminal-data text-on-surface-variant">STABLE</div>
+</div>
+<!-- Row 5 -->
+<div class="grid grid-cols-[80px_1fr_120px_150px] gap-4 items-center p-2 border-l-4 border-transparent hover:bg-surface-container-high/30 transition-colors group">
+<div class="font-stamp-lg text-[20px] font-bold text-outline leading-none">05</div>
+<div class="flex items-center gap-4">
+<img alt="Team Mascot" class="w-8 h-8 object-cover border border-outline opacity-70 group-hover:opacity-100 grayscale transition-all" data-alt="Small retro pixelated icon or simple 8-bit style illustration of a blue alien creature (Stitch) wearing a traditional Vietnamese conical hat (nón lá) against a dark background, muted colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa13hE-WRc4dwBUBO8ZNYiK_TGgCfmkNS7AscLD8IVU6RfHeU64I9UMjkS8V1pU51RBxWShCPEQ7Sh4wxq-PxvIvyut10OB5Bkxe2ZQCWyWcm243DadMo8pHKgdkDbDns3AE-_qIFOemIikrycA7JQo06oU1tS9IDb-70W1Smj5C9P3FMGotiXqEgvlls7T0T3RflxNlSa8lEPSvzTvCrDVKj9SvnyeCumqVlsLqpkN9m3xfLtA0EJ1g_YzBBfD4OmXSTCa9mJ9tl5"/>
+<span class="font-button-label text-button-label text-on-surface-variant uppercase">Epsilon Core</span>
+</div>
+<div class="text-right font-terminal-data text-[16px] glow-text-amber opacity-80">51,200</div>
+<div class="text-right font-terminal-data text-terminal-data text-tertiary">DECLINE</div>
+</div>
+<!-- Row 6 -->
+<div class="grid grid-cols-[80px_1fr_120px_150px] gap-4 items-center p-2 border-l-4 border-transparent hover:bg-surface-container-high/30 transition-colors group">
+<div class="font-stamp-lg text-[20px] font-bold text-outline leading-none">06</div>
+<div class="flex items-center gap-4">
+<img alt="Team Mascot" class="w-8 h-8 object-cover border border-outline opacity-70 group-hover:opacity-100 grayscale transition-all" data-alt="Small retro pixelated icon or simple 8-bit style illustration of a blue alien creature (Stitch) wearing a traditional Vietnamese conical hat (nón lá) against a dark background, muted colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByJ8g9nUjccSQfiuwmBNgFeeV3vNAYIw5fMRql4PSWMob8AhQQ-VJzODfnSxhk7uBpGk7iqiK86uQaaICt93b0RkR8QwypNRya2l5JKcZ8OYh0170S9FE8-vM-zbgtT_yIvXJDcZ7d2JhNGrFjm9x7gpTVS7TsUXaib27d2MQBZ1nYDt2Md1HGPrXb6MvoNCbY6dcnZwvwvxLn6f3R6H8JIE7qcJNvhbv8vu8iQXIkL-JX_aJ6cztH4sra7h5LA4ncI-Q_gXioQnjD"/>
+<span class="font-button-label text-button-label text-on-surface-variant uppercase">Zeta Node</span>
+</div>
+<div class="text-right font-terminal-data text-[16px] glow-text-amber opacity-60">42,010</div>
+<div class="text-right font-terminal-data text-terminal-data text-error">CRITICAL</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

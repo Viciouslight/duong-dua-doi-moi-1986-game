@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>1986: THE GREAT REFORM - Hành Động</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&amp;family=Newsreader:wght@400&amp;family=Public+Sans:wght@700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#2f3133",
+                        "on-tertiary-fixed": "#410003",
+                        "inverse-on-surface": "#313030",
+                        "on-surface-variant": "#c5c6ca",
+                        "surface-variant": "#353435",
+                        "surface-bright": "#3a3939",
+                        "secondary": "#d8c4a2",
+                        "inverse-primary": "#5d5e61",
+                        "on-surface": "#e5e2e1",
+                        "inverse-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "surface-tint": "#c6c6c9",
+                        "primary-container": "#1a1c1e",
+                        "tertiary-fixed-dim": "#ffb4ac",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#241a05",
+                        "on-primary-fixed-variant": "#454749",
+                        "on-tertiary": "#690007",
+                        "on-secondary-container": "#c9b695",
+                        "secondary-fixed-dim": "#d8c4a2",
+                        "surface": "#141313",
+                        "surface-container": "#201f1f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary": "#3b2f17",
+                        "surface-container-low": "#1c1b1b",
+                        "outline": "#8f9194",
+                        "surface-dim": "#141313",
+                        "on-tertiary-fixed-variant": "#92030f",
+                        "secondary-container": "#55472d",
+                        "tertiary": "#ffb4ac",
+                        "primary-fixed-dim": "#c6c6c9",
+                        "tertiary-fixed": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#ea4b44",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353435",
+                        "on-secondary-fixed-variant": "#52452b",
+                        "background": "#141313",
+                        "outline-variant": "#44474a",
+                        "primary-fixed": "#e2e2e5",
+                        "primary": "#c6c6c9",
+                        "tertiary-container": "#410003",
+                        "on-primary-container": "#838486",
+                        "on-primary-fixed": "#1a1c1e",
+                        "secondary-fixed": "#f5e0bd"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "unit": "4px",
+                        "stack-loose": "32px",
+                        "stack-tight": "8px",
+                        "margin-page": "48px",
+                        "gutter-dossier": "24px"
+                    },
+                    fontFamily: {
+                        "stamp-lg": ["Public Sans"],
+                        "document-body": ["Newsreader"],
+                        "button-label": ["Public Sans"],
+                        "terminal-data": ["Inter"]
+                    },
+                    fontSize: {
+                        "stamp-lg": ["40px", { lineHeight: "1.1", letterSpacing: "0.1em", fontWeight: "900" }],
+                        "document-body": ["18px", { lineHeight: "1.6", letterSpacing: "-0.01em", fontWeight: "400" }],
+                        "button-label": ["16px", { lineHeight: "1.0", letterSpacing: "0.02em", fontWeight: "700" }],
+                        "terminal-data": ["14px", { lineHeight: "1.4", letterSpacing: "0.05em", fontWeight: "500" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .crt-overlay::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+        .grain-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .bureau-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .glass-panel {
+            background: rgba(42, 42, 42, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(143, 145, 148, 0.2);
+        }
+        .terminal-glow {
+            text-shadow: 0 0 8px rgba(198, 198, 201, 0.5);
+        }
+        .stamp-press:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen crt-overlay overflow-x-hidden">
+<div class="grain-texture"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-zinc-950/80 backdrop-blur-xl docked full-width top-0 border-b-2 border-emerald-900/50 shadow-[0_4px_0_0_rgba(0,0,0,1)]">
+<div class="text-2xl font-black text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)] font-stamp-lg text-stamp-lg">
+            1986: THE GREAT REFORM
+        </div>
+<nav class="hidden md:flex gap-8 items-center font-mono tracking-tighter uppercase font-button-label text-button-label">
+<a class="text-emerald-900 hover:text-emerald-600 hover:bg-emerald-900/20 transition-colors Active: scale-95 duration-75" href="#">ARCHIVE</a>
+<a class="text-emerald-900 hover:text-emerald-600 hover:bg-emerald-900/20 transition-colors Active: scale-95 duration-75" href="#">REPORTS</a>
+<a class="text-emerald-900 hover:text-emerald-600 hover:bg-emerald-900/20 transition-colors Active: scale-95 duration-75" href="#">SCOREBOARD</a>
+</nav>
+<div class="flex gap-4 items-center">
+<button class="text-emerald-900 hover:text-emerald-600 hover:bg-emerald-900/20 transition-colors p-2 rounded-full Active: scale-95 duration-75">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-emerald-900 hover:text-emerald-600 hover:bg-emerald-900/20 transition-colors p-2 rounded-full Active: scale-95 duration-75">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline overflow-hidden">
+<img alt="Stitch in a nón lá mascot icon" class="w-full h-full object-cover" data-alt="Stitch mascot character wearing a traditional Vietnamese conical hat, rendered in a gritty 1986 propaganda poster style with deep reds and faded yellows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9BgQoi5ejWYiG6ZyN4sFqTDiIpqNuBnoe_CBk8k5Fur9EF6FDWZiv0IyGZSCCK977gsWwzZibjImMUPP0MDd7E0A_hZMuSBSStFl4i96ByeW7C524glJ9SBDbSmGS7Hu7uZkDtBGPS8vXNphphpM6uufEUuvcfhAo38gdh70GaTmmpDANDOfKM4aQJ6QWEq_MmfLdjjSIZW-0qt-CNsnz7TnvmP6jkWB7ho3tTqPjK9Re6KqykDlo83I8I71jv7NbnO0txZMAyLx6"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col pt-20 fixed left-0 top-0 h-full w-64 border-r-4 shadow-[8px_0_0_0_rgba(0,0,0,0.2)] border-stone-400 dark:border-stone-800 bg-stone-200 dark:bg-stone-900 z-40">
+<div class="p-6 border-b-2 border-stone-400 dark:border-stone-800 mb-6 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-surface border-2 border-outline mb-4 overflow-hidden shadow-inner">
+<img alt="Stitch mascot wearing a traditional conical hat" class="w-full h-full object-cover grayscale opacity-80" data-alt="Close up of a stylized character wearing a traditional Vietnamese conical hat, dark atmospheric lighting, retro aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUc_q_SCNyUPiaIJG0WRGFzGz1K8_TtX-7qE-Vd_etP5NvozMYW-i1-uiufsT38tyiFGHHJBtBenl7iU35VCzmoip03fu5aXo2dOur8ygkuMyHeV4WyWEQ6_Of664iTorDpM-7ZqSmfbrJNoCl_W0qXC3k6iaIHVEGMD9FEwOykvG2Qa6URj0FzG1jhDBA1s48853hnS7gXnBXf3XjMHuLkSv36GhnwA7q8CbXgCtyPmx5CU_ieFODZc68QruPQ-NpNjw86OP9EWTo"/>
+</div>
+<h2 class="text-xl font-bold text-stone-800 dark:text-stone-100 font-stamp-lg text-stamp-lg text-center mb-1">OFFICIAL BUREAU</h2>
+<p class="font-terminal-data text-terminal-data text-outline-variant text-center">SECTOR 1986-REFORM</p>
+</div>
+<nav class="flex-1 flex flex-col font-serif italic font-button-label text-button-label">
+<a class="flex items-center gap-4 text-stone-600 dark:text-stone-400 p-4 hover:bg-stone-300 dark:hover:bg-stone-800 hover:skew-x-1 Active: translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                DASHBOARD
+            </a>
+<a class="flex items-center gap-4 text-stone-600 dark:text-stone-400 p-4 hover:bg-stone-300 dark:hover:bg-stone-800 hover:skew-x-1 Active: translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">quiz</span>
+                TRIVIA
+            </a>
+<a class="flex items-center gap-4 text-stone-600 dark:text-stone-400 p-4 hover:bg-stone-300 dark:hover:bg-stone-800 hover:skew-x-1 Active: translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">military_tech</span>
+                STRATEGY
+            </a>
+<a class="flex items-center gap-4 text-stone-600 dark:text-stone-400 p-4 hover:bg-stone-300 dark:hover:bg-stone-800 hover:skew-x-1 Active: translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+                RANKINGS
+            </a>
+</nav>
+<div class="p-6 mt-auto">
+<button class="w-full py-3 bg-red-800 text-white font-button-label text-button-label bureau-shadow stamp-press hover:bg-red-700 transition-colors border border-red-950 mb-4">
+                EXECUTE DIRECTIVE
+            </button>
+<a class="flex items-center gap-4 text-stone-600 dark:text-stone-400 p-4 hover:bg-stone-300 dark:hover:bg-stone-800 hover:skew-x-1 Active: translate-x-1 transition-transform font-button-label text-button-label" href="#">
+<span class="material-symbols-outlined">logout</span>
+                LOGOUT
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-28 md:pl-72 md:pr-8 min-h-screen flex flex-col relative z-10 px-4">
+<!-- Background Decor -->
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none flex justify-center items-center overflow-hidden">
+<img alt="Retro Poster Background" class="object-cover w-full h-full mix-blend-overlay" data-alt="Faded, peeling 1980s bureaucratic propaganda poster glued to a concrete wall, deep crimson and faded yellow tones, heavy shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDliterriAkgbbC98EeUz-6WnVxsfJYZWoeFoli4n_7tKDDQUlpkn_UOJruXCxT1vtxCWPR5R-YzCWdtBT_Y94CC2IXzaYf02ZpiqydxFjfu0iBuPKu5DHnqqhHA3qqXsCuU7Iq8FSoB8ml1MTifAB07aH2Rpoc2FLazeyfkQOA2xcF1UgflJMZBL9nAvGYby7ws5_eYX0orIwW_nyLE7M_yUF9km9W1z3OR8XCtBEx7NjQdVQAAqGpSIgohZl56FiKC8a6a3gpeF8s"/>
+</div>
+<div class="relative z-10 flex-1 flex flex-col max-w-6xl mx-auto w-full">
+<!-- HUD Stats Header -->
+<div class="flex justify-between items-start mb-stack-loose gap-4">
+<div class="glass-panel p-4 rounded-sm border-l-4 border-l-secondary flex-1 bureau-shadow max-w-sm">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-button-label text-button-label text-on-surface-variant uppercase tracking-widest">RESOURCES</h3>
+<span class="material-symbols-outlined text-secondary text-sm">inventory_2</span>
+</div>
+<div class="font-terminal-data text-terminal-data text-secondary terminal-glow text-2xl mb-1">45,020 VND</div>
+<div class="w-full bg-surface-container h-2 mt-2 rounded-none border border-outline-variant overflow-hidden">
+<div class="bg-secondary h-full w-[65%]"></div>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-sm border-l-4 border-l-error flex-1 bureau-shadow max-w-sm">
+<div class="flex justify-between items-center mb-2">
+<h3 class="font-button-label text-button-label text-on-surface-variant uppercase tracking-widest">STABILITY</h3>
+<span class="material-symbols-outlined text-error text-sm">warning</span>
+</div>
+<div class="font-terminal-data text-terminal-data text-error terminal-glow text-2xl mb-1">CRITICAL (32%)</div>
+<div class="w-full bg-surface-container h-2 mt-2 rounded-none border border-outline-variant overflow-hidden relative">
+<div class="bg-error h-full w-[32%] relative">
+<div class="absolute right-0 top-0 bottom-0 w-2 bg-white animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex-1 flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-24 my-auto relative">
+<!-- Center Divider (Visual) -->
+<div class="hidden md:flex absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-px bg-outline-variant items-center justify-center z-0">
+<div class="bg-surface-container-high p-2 rounded-full border border-outline-variant text-on-surface-variant font-terminal-data text-terminal-data text-xs z-10 glass-panel">
+                        VS
+                    </div>
+</div>
+<!-- Boost Card -->
+<button class="group relative w-full md:w-[400px] aspect-square rounded-sm bg-surface-container border-2 border-outline-variant overflow-hidden stamp-press transition-all hover:border-secondary hover:shadow-[0_0_30px_rgba(216,196,162,0.15)] bureau-shadow z-10 text-left">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute top-4 left-4 right-4 flex justify-between items-start z-20">
+<span class="font-terminal-data text-terminal-data text-on-surface-variant opacity-50">ACT_01</span>
+<span class="material-symbols-outlined text-secondary opacity-50 group-hover:opacity-100 transition-opacity text-3xl">wb_sunny</span>
+</div>
+<div class="absolute inset-0 flex flex-col items-center justify-center z-20 p-8">
+<div class="w-24 h-24 rounded-full border-4 border-secondary flex items-center justify-center mb-6 bg-surface shadow-inner group-hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-5xl text-secondary" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+</div>
+<h2 class="font-stamp-lg text-stamp-lg text-secondary text-center mb-2 terminal-glow">MỞ CỬA</h2>
+<p class="font-document-body text-document-body text-on-surface-variant text-center opacity-80 group-hover:opacity-100 transition-opacity">Initiate market reforms. Increases resources, moderate risk to stability.</p>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+</button>
+<!-- Attack Card -->
+<button class="group relative w-full md:w-[400px] aspect-square rounded-sm bg-surface-container border-2 border-outline-variant overflow-hidden stamp-press transition-all hover:border-error hover:shadow-[0_0_30px_rgba(255,180,171,0.15)] bureau-shadow z-10 text-left">
+<div class="absolute inset-0 bg-gradient-to-br from-error/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute top-4 left-4 right-4 flex justify-between items-start z-20">
+<span class="font-terminal-data text-terminal-data text-on-surface-variant opacity-50">ACT_02</span>
+<span class="material-symbols-outlined text-error opacity-50 group-hover:opacity-100 transition-opacity text-3xl">warning</span>
+</div>
+<div class="absolute inset-0 flex flex-col items-center justify-center z-20 p-8">
+<div class="w-24 h-24 rounded-full border-4 border-error flex items-center justify-center mb-6 bg-surface shadow-inner group-hover:bg-error/10 transition-colors relative overflow-hidden">
+<div 0="" 0l0="" 0l10="" 10="" 10\"="" 10m10="" class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg viewBox=\" d='\"M0' opacity="\&quot;0.2\&quot;/%3E%3C/svg%3E')]&quot;" stroke='\"%23ffb4ab\"' stroke-width='\"1\"' xmlns='\"http://www.w3.org/2000/svg\"%3E%3Cpath'></div>
+<span class="material-symbols-outlined text-5xl text-error relative z-10" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<h2 class="font-stamp-lg text-stamp-lg text-error text-center mb-2 terminal-glow">LẠM PHÁT</h2>
+<p class="font-document-body text-document-body text-on-surface-variant text-center opacity-80 group-hover:opacity-100 transition-opacity">Force currency devaluation. Critical damage to stability, high resource yield.</p>
+</div>
+<div class="absolute bottom-0 right-0 w-full h-1 bg-error scale-x-0 group-hover:scale-x-100 transition-transform origin-right"></div>
+</button>
+</div>
+<!-- Context Footer -->
+<div class="mt-stack-loose glass-panel p-6 border-t border-outline-variant flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">info</span>
+<p class="font-document-body text-document-body text-on-surface-variant text-sm">Awaiting official directive. Selection is final and will be recorded in the state ledger.</p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] bg-stone-100 dark:bg-stone-950 docked full-width bottom-0 border-t-4 border-stone-800 dark:border-black shadow-[0_-4px_10px_rgba(0,0,0,0.5)] font-black uppercase tracking-widest text-[10px] font-button-label text-button-label">
+<a class="flex flex-col items-center justify-center bg-red-600 text-white ring-4 ring-red-900 scale-110 -translate-y-2 rounded-full w-16 h-16 shadow-[0_0_15px_rgba(220,38,38,0.5)] Active: scale-90 brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">bolt</span>
+            BOOST
+        </a>
+<a class="flex flex-col items-center justify-center text-stone-500 opacity-70 hover:opacity-100 hover:grayscale-0 Active: scale-90 brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">swords</span>
+            ATTACK
+        </a>
+<a class="flex flex-col items-center justify-center text-stone-500 opacity-70 hover:opacity-100 hover:grayscale-0 Active: scale-90 brightness-125 transition-all" href="#">
+<span class="material-symbols-outlined mb-1">storefront</span>
+            MARKET
+        </a>
+</nav>
+</body></html>
