@@ -76,7 +76,7 @@ export default function VictoryScreen() {
           <div className="mb-8 mx-auto max-w-xl px-6 py-4"
             style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid var(--border)', borderLeft: '3px solid var(--red)' }}>
             <p className="font-serif italic" style={{ fontSize: '18px', color: 'var(--text-dim)', lineHeight: 1.7 }}>
-              "Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật."
+              &ldquo;Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật.&rdquo;
             </p>
             <p className="label mt-2" style={{ fontSize: '10px' }}>Đại hội VI · Tháng 12 · 1986</p>
           </div>

@@ -34,7 +34,7 @@ export default function LandingScreen() {
         <motion.div className="w-full max-w-md" style={{ borderLeft: '3px solid var(--red)', paddingLeft: 16 }}
           initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4 }}>
           <p className="font-serif text-lg italic" style={{ color: 'var(--text-dim)', lineHeight: 1.65 }}>
-            "Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật"
+            &ldquo;Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật&rdquo;
           </p>
           <p className="label mt-1.5" style={{ fontSize: '9px', letterSpacing: '0.18em' }}>
             VĂN KIỆN ĐẠI HỘI ĐẠI BIỂU TOÀN QUỐC LẦN THỨ VI

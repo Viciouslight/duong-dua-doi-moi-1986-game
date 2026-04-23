@@ -1,50 +1,91 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { useGameStore, useCurrentQuestion } from '@/store/gameStore'
+import { useCurrentQuestion, useGameStore } from '@/store/gameStore'
 import { playSound } from '@/lib/audio'
 import MiniLeaderboard from '@/components/ui/MiniLeaderboard'
 
 const LETTERS = ['A', 'B', 'C', 'D']
-const QUESTION_TIME = 20   // 20 giây per spec
+const QUESTION_TIME = 20
 
 export default function TriviaScreen() {
   const { teams, currentRound, currentTurnIndex, submitAnswer } = useGameStore()
   const currentTeam = teams[currentTurnIndex]
   const question = useCurrentQuestion()
 
+  if (!question) return null
+
+  return (
+    <TriviaTurn
+      key={`${currentRound}-${currentTurnIndex}`}
+      teams={teams}
+      currentRound={currentRound}
+      currentTurnIndex={currentTurnIndex}
+      currentTeamName={currentTeam?.name ?? '—'}
+      currentTeamScore={currentTeam?.score ?? 0}
+      question={question}
+      submitAnswer={submitAnswer}
+    />
+  )
+}
+
+function TriviaTurn({
+  teams,
+  currentRound,
+  currentTurnIndex,
+  currentTeamName,
+  currentTeamScore,
+  question,
+  submitAnswer,
+}: {
+  teams: { id: number; name: string; score: number }[]
+  currentRound: number
+  currentTurnIndex: number
+  currentTeamName: string
+  currentTeamScore: number
+  question: {
+    text: string
+    options: { id: string; text: string; isCorrect: boolean }[]
+  }
+  submitAnswer: (isCorrect: boolean) => void
+}) {
   const [timeLeft, setTimeLeft] = useState(QUESTION_TIME)
   const [selected, setSelected] = useState<number | null>(null)
   const [revealed, setRevealed] = useState(false)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  // Reset khi đổi lượt
   useEffect(() => {
-    setTimeLeft(QUESTION_TIME); setSelected(null); setRevealed(false)
-  }, [currentTurnIndex, currentRound])
+    if (revealed) {
+      clearInterval(timerRef.current!)
+      return
+    }
 
-  // Timer countdown
-  useEffect(() => {
-    if (revealed) { clearInterval(timerRef.current!); return }
-    timerRef.current = setInterval(() =>
-      setTimeLeft(t => { if (t <= 1) { clearInterval(timerRef.current!); return 0 } return t - 1 })
-    , 1000)
+    timerRef.current = setInterval(() => {
+      setTimeLeft((time) => {
+        if (time <= 1) {
+          clearInterval(timerRef.current!)
+          return 0
+        }
+
+        return time - 1
+      })
+    }, 1000)
+
     return () => clearInterval(timerRef.current!)
-  }, [revealed, currentTurnIndex, currentRound])
-
-  // Hết giờ → KHÔNG làm gì, MC tự bấm
+  }, [revealed])
 
   function handleSelect(idx: number) {
-    if (revealed || !question) return
+    if (revealed) return
+
     clearInterval(timerRef.current!)
-    setSelected(idx); setRevealed(true)
+    setSelected(idx)
+    setRevealed(true)
+
     const ok = question.options[idx].isCorrect
     playSound(ok ? 'correct' : 'wrong')
     setTimeout(() => submitAnswer(ok), 1500)
   }
-
-  if (!question) return null
 
   const pct = (timeLeft / QUESTION_TIME) * 100
   const barColor = timeLeft <= 6 ? '#c0392b' : timeLeft <= 12 ? '#c8971e' : '#4a9c5a'
@@ -54,65 +95,72 @@ export default function TriviaScreen() {
     <div className="relative min-h-[100dvh] flex" style={{ background: 'var(--bg-ink)' }}>
       <div className="grain" />
 
-      {/* ── Sidebar gọn — chỉ team info + leaderboard ── */}
-      <aside className="relative z-10 flex-shrink-0 flex flex-col"
-        style={{ width: '260px', background: 'var(--bg-panel)', borderRight: '1px solid var(--border)' }}>
+      <aside
+        className="relative z-10 flex-shrink-0 flex flex-col"
+        style={{ width: '260px', background: 'var(--bg-panel)', borderRight: '1px solid var(--border)' }}
+      >
         <div className="px-4 py-3" style={{ borderBottom: '1px solid var(--border)' }}>
           <p className="font-ui font-bold" style={{ fontSize: '12px', color: 'var(--text)' }}>
             1986: ĐƯỜNG ĐUA ĐỔI MỚI
           </p>
         </div>
 
-        {/* Đội hiện tại */}
         <div className="px-4 py-4" style={{ borderBottom: '1px solid var(--border)' }}>
-          <motion.div key={currentTeam?.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+          <motion.div key={currentTurnIndex} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <p className="label mb-1.5" style={{ fontSize: '9px' }}>ĐANG CHƠI</p>
             <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-10 h-10 rounded-full flex items-center justify-center font-ui font-black text-sm flex-shrink-0"
-                style={{ background: 'var(--red-subtle)', border: '2px solid var(--red)', color: 'var(--text)' }}>
-                {currentTeam?.name.slice(0, 2).toUpperCase() ?? 'NH'}
+              <div
+                className="w-10 h-10 rounded-full flex items-center justify-center font-ui font-black text-sm flex-shrink-0"
+                style={{ background: 'var(--red-subtle)', border: '2px solid var(--red)', color: 'var(--text)' }}
+              >
+                {currentTeamName.slice(0, 2).toUpperCase() || 'NH'}
               </div>
               <div>
                 <p className="font-ui font-bold" style={{ fontSize: '18px', color: 'var(--text)' }}>
-                  {currentTeam?.name ?? '—'}
+                  {currentTeamName}
                 </p>
                 <p className="label" style={{ fontSize: '10px' }}>
                   VÒNG {currentRound} · LƯỢT {currentTurnIndex + 1}/{teams.length}
                 </p>
               </div>
             </div>
-            <div className="flex justify-between items-baseline px-4 py-3"
-              style={{ background: 'var(--bg-desk)', border: '1px solid var(--border)' }}>
+            <div
+              className="flex justify-between items-baseline px-4 py-3"
+              style={{ background: 'var(--bg-desk)', border: '1px solid var(--border)' }}
+            >
               <span className="label" style={{ fontSize: '10px' }}>ĐIỂM GDP</span>
               <span className="font-mono font-black tabular-nums" style={{ fontSize: '40px', color: 'var(--score-up)', lineHeight: 1 }}>
-                {currentTeam?.score ?? 0}
+                {currentTeamScore}
               </span>
             </div>
           </motion.div>
         </div>
 
-        {/* Bảng điểm live */}
         <div className="flex-1 overflow-hidden" style={{ borderTop: '1px solid var(--border)' }}>
           <MiniLeaderboard />
         </div>
       </aside>
 
-      {/* ── Vùng câu hỏi — CHÍNH GIỮA ── */}
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-8 py-6">
-        {/* Timer nhỏ gọn phía trên card */}
         <div className="w-full max-w-4xl mb-4">
           <div className="flex justify-between items-center mb-2">
             <span className="label" style={{ letterSpacing: '0.12em' }}>THỜI GIAN</span>
-            <motion.span className="font-mono font-black tabular-nums"
+            <motion.span
+              className="font-mono font-black tabular-nums"
               style={{ fontSize: '28px', color: barColor }}
               animate={timeLeft <= 6 ? { scale: [1, 1.08, 1] } : {}}
-              transition={{ repeat: Infinity, duration: 0.6 }}>
+              transition={{ repeat: Infinity, duration: 0.6 }}
+            >
               {String(timeLeft).padStart(2, '0')}s
             </motion.span>
           </div>
           <div className="progress-rail">
-            <motion.div className="progress-bar" style={{ background: barColor }}
-              animate={{ width: `${pct}%` }} transition={{ duration: 1, ease: 'linear' }} />
+            <motion.div
+              className="progress-bar"
+              style={{ background: barColor }}
+              animate={{ width: `${pct}%` }}
+              transition={{ duration: 1, ease: 'linear' }}
+            />
           </div>
           {timeIsUp && (
             <p className="font-ui font-bold text-center mt-1" style={{ fontSize: '14px', color: '#c0392b', letterSpacing: '0.06em' }}>
@@ -121,61 +169,110 @@ export default function TriviaScreen() {
           )}
         </div>
 
-        {/* Paper card — TRUNG TÂM, TO */}
-        <motion.div key={`q-${currentRound}-${currentTurnIndex}`}
+        <motion.div
+          key={`q-${currentRound}-${currentTurnIndex}`}
           className="paper-card w-full max-w-4xl"
           style={{ padding: '44px 48px 36px' }}
           initial={{ opacity: 0, y: 24, rotate: -0.4 }}
           animate={{ opacity: 1, y: 0, rotate: -0.4 }}
-          transition={{ type: 'spring', stiffness: 180, damping: 22 }}>
-
+          transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+        >
           <div className="stamp-secret">TỐI MẬT</div>
 
-          {/* Kẹp giấy */}
-          <div className="absolute" style={{ top: -16, left: 32, width: 20, height: 28,
-            border: '2.5px solid #8a8070', borderBottom: 'none', borderRadius: '10px 10px 0 0', transform: 'rotate(-8deg)' }} />
+          <div
+            className="absolute"
+            style={{
+              top: -16,
+              left: 32,
+              width: 20,
+              height: 28,
+              border: '2.5px solid #8a8070',
+              borderBottom: 'none',
+              borderRadius: '10px 10px 0 0',
+              transform: 'rotate(-8deg)',
+            }}
+          />
 
-          {/* Số câu và vòng */}
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--paper-muted)',
-            letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: 16 }}>
+          <p
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '11px',
+              color: 'var(--paper-muted)',
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              marginBottom: 16,
+            }}
+          >
             Vòng {currentRound} · Câu hỏi {currentTurnIndex + 1} / {teams.length}
           </p>
 
-          {/* Câu hỏi — MIN 32px */}
-          <h2 className="font-serif" style={{
-            fontSize: 'clamp(28px, 2.8vw, 38px)',
-            fontWeight: 700, lineHeight: 1.45,
-            color: 'var(--paper-text)', marginBottom: 32,
-          }}>
+          <h2
+            className="font-serif"
+            style={{
+              fontSize: 'clamp(28px, 2.8vw, 38px)',
+              fontWeight: 700,
+              lineHeight: 1.45,
+              color: 'var(--paper-text)',
+              marginBottom: 32,
+            }}
+          >
             {question.text}
           </h2>
 
-          {/* 4 đáp án — MIN 24px, gap rộng */}
           <div className="grid grid-cols-2 gap-6">
             {question.options.map((opt, i) => {
-              const isCorrect = opt.isCorrect, isSelected = selected === i
+              const isCorrect = opt.isCorrect
+              const isSelected = selected === i
               let cls = 'option-btn'
-              if (revealed) cls += isCorrect ? ' correct' : isSelected ? ' wrong' : ''
+
+              if (revealed) {
+                cls += isCorrect ? ' correct' : isSelected ? ' wrong' : ''
+              }
+
               return (
-                <motion.button key={opt.id} onClick={() => handleSelect(i)} disabled={revealed}
+                <motion.button
+                  key={opt.id}
+                  onClick={() => handleSelect(i)}
+                  disabled={revealed}
                   className={`${cls} flex items-center gap-4 px-5 py-4`}
                   whileHover={revealed ? {} : { y: -2 }}
                   whileTap={revealed ? {} : { scale: 0.985 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 26 }}>
-                  <span className="font-ui font-black flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-lg"
-                    style={{ background: revealed && isCorrect ? '#2d6a3f' : revealed && isSelected && !isCorrect ? '#7a1a1a' : 'var(--paper-text)', color: '#fff' }}>
+                  transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+                >
+                  <span
+                    className="font-ui font-black flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center text-lg"
+                    style={{
+                      background: revealed && isCorrect
+                        ? '#2d6a3f'
+                        : revealed && isSelected && !isCorrect
+                          ? '#7a1a1a'
+                          : 'var(--paper-text)',
+                      color: '#fff',
+                    }}
+                  >
                     {LETTERS[i]}
                   </span>
-                  <span className="font-ui font-semibold"
-                    style={{ fontSize: 'clamp(20px, 1.9vw, 26px)', lineHeight: 1.4, color: 'var(--paper-text)' }}>
+                  <span
+                    className="font-ui font-semibold"
+                    style={{ fontSize: 'clamp(20px, 1.9vw, 26px)', lineHeight: 1.4, color: 'var(--paper-text)' }}
+                  >
                     {opt.text}
                   </span>
                   {revealed && isCorrect && (
-                    <motion.span className="ml-auto font-black text-2xl" style={{ color: '#2d6a3f', flexShrink: 0 }}
-                      initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 400 }}>✓</motion.span>
+                    <motion.span
+                      className="ml-auto font-black text-2xl"
+                      style={{ color: '#2d6a3f', flexShrink: 0 }}
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 400 }}
+                    >
+                      ✓
+                    </motion.span>
                   )}
                   {revealed && isSelected && !isCorrect && (
-                    <span className="ml-auto font-black text-2xl" style={{ color: '#7a1a1a', flexShrink: 0 }}>✗</span>
+                    <span className="ml-auto font-black text-2xl" style={{ color: '#7a1a1a', flexShrink: 0 }}>
+                      ✕
+                    </span>
                   )}
                 </motion.button>
               )
@@ -188,14 +285,18 @@ export default function TriviaScreen() {
           </p>
         </motion.div>
 
-        {/* Nút bỏ qua — chỉ hiện khi hết giờ và chưa chọn */}
         {timeIsUp && !revealed && (
           <motion.button
             className="btn-outline mt-5"
             style={{ fontSize: '15px', padding: '12px 32px', color: 'var(--text-dim)' }}
-            onClick={() => { playSound('wrong'); submitAnswer(false) }}
-            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-            whileTap={{ scale: 0.97 }}>
+            onClick={() => {
+              playSound('wrong')
+              submitAnswer(false)
+            }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileTap={{ scale: 0.97 }}
+          >
             ⏭ SANG NHÓM TIẾP THEO
           </motion.button>
         )}
