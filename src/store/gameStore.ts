@@ -10,7 +10,12 @@ export interface Team {
 
 export type GamePhase = 'LANDING' | 'SETUP' | 'TRIVIA' | 'ACTION' | 'LEADERBOARD' | 'VICTORY'
 
-interface FloatingText { id: number; teamId: number; text: string; color: string }
+interface FloatingText {
+  id: number
+  teamId: number
+  text: string
+  color: string
+}
 
 interface GameStore {
   teams: Team[]
@@ -22,6 +27,8 @@ interface GameStore {
   floatingTexts: FloatingText[]
   shakeTeamId: number | null
   attackModalOpen: boolean
+  attackCountsThisRound: Record<number, number>
+  lastAttackedTargetId: number | null
 
   setTeamNames: (names: string[]) => void
   startGame: () => void
@@ -38,17 +45,32 @@ interface GameStore {
   clearShake: () => void
 }
 
-const INITIAL_SCORE = 20
-const TOTAL_ROUNDS  = 4
-const AUTO_GROWTH   = 5
+const INITIAL_SCORE = 50
+const TOTAL_ROUNDS = 4
 const CORRECT_BONUS = 10
-const BOOST_MIN     = 10
-const BOOST_MAX     = 15
-const ATTACK_COST   = 5
-const ATTACK_MIN    = 10
-const ATTACK_MAX    = 15
+
+const BOOST_MIN_R1_TO_R3 = 12
+const BOOST_MAX_R1_TO_R3 = 18
+const BOOST_MIN_R4 = 15
+const BOOST_MAX_R4 = 22
+
+const ATTACK_COST = 8
+const ATTACK_MIN_R1_TO_R3 = 15
+const ATTACK_MAX_R1_TO_R3 = 22
+const ATTACK_MIN_R4 = 20
+const ATTACK_MAX_R4 = 28
+
+const GROWTH_R1_TO_R3 = 6
+const GROWTH_R4 = 10
+
+const LOWEST_TEAM_BOOST_MULTIPLIER = 1.5
+const LOWEST_TEAM_DEFENSE_MULTIPLIER = 0.7
+const ATTACK_LOWER_TARGET_MULTIPLIER = 0.7
+const ATTACK_HIGHER_TARGET_MULTIPLIER = 1.2
+const REPEATED_TARGET_DAMAGE_MULTIPLIER = 0.5
 
 let floatingId = 0
+
 const rand = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min
 
 function questionsForRound(round: number) {
@@ -57,37 +79,79 @@ function questionsForRound(round: number) {
 }
 
 function defaultTeams(): Team[] {
-  return Array.from({ length: 6 }, (_, i) => ({ id: i + 1, name: `Nhóm ${i + 1}`, score: INITIAL_SCORE }))
+  return Array.from({ length: 6 }, (_, i) => ({
+    id: i + 1,
+    name: `Nhóm ${i + 1}`,
+    score: INITIAL_SCORE,
+  }))
+}
+
+function getGrowthForRound(round: number) {
+  return round === TOTAL_ROUNDS ? GROWTH_R4 : GROWTH_R1_TO_R3
+}
+
+function getBoostRange(round: number) {
+  return round === TOTAL_ROUNDS
+    ? [BOOST_MIN_R4, BOOST_MAX_R4] as const
+    : [BOOST_MIN_R1_TO_R3, BOOST_MAX_R1_TO_R3] as const
+}
+
+function getAttackRange(round: number) {
+  return round === TOTAL_ROUNDS
+    ? [ATTACK_MIN_R4, ATTACK_MAX_R4] as const
+    : [ATTACK_MIN_R1_TO_R3, ATTACK_MAX_R1_TO_R3] as const
+}
+
+function getLowestScore(teams: Team[]) {
+  return teams.reduce((min, team) => Math.min(min, team.score), Number.POSITIVE_INFINITY)
+}
+
+function isLowestTeam(team: Team | undefined, teams: Team[]) {
+  if (!team) return false
+  return team.score === getLowestScore(teams)
 }
 
 export const useGameStore = create<GameStore>((set, get) => {
+  function addFloat(teamId: number, text: string, color: string) {
+    const id = ++floatingId
+    set((s) => ({ floatingTexts: [...s.floatingTexts, { id, teamId, text, color }] }))
+    setTimeout(() => {
+      set((s) => ({ floatingTexts: s.floatingTexts.filter((f) => f.id !== id) }))
+    }, 1800)
+  }
 
-  // Advance wrong-answer turns directly (no leaderboard mid-round)
   function advanceTurnDirect(updatedTeams: Team[]) {
     const { currentTurnIndex, currentRound } = get()
     const isLast = currentTurnIndex >= updatedTeams.length - 1
 
     if (isLast) {
-      // End of round: apply auto-growth, show leaderboard
-      const grown = updatedTeams.map((t) => ({ ...t, prevScore: t.score, score: t.score + AUTO_GROWTH }))
+      const growth = getGrowthForRound(currentRound)
+      const grown = updatedTeams.map((team) => ({
+        ...team,
+        prevScore: team.score,
+        score: team.score + growth,
+      }))
+
       set({
-        teams: grown, triviaAnswered: false, attackModalOpen: false,
+        teams: grown,
+        triviaAnswered: false,
+        attackModalOpen: false,
         gamePhase: currentRound >= TOTAL_ROUNDS ? 'VICTORY' : 'LEADERBOARD',
       })
-    } else {
-      const nextIdx = currentTurnIndex + 1
-      const pool = questionsForRound(currentRound)
-      set({
-        teams: updatedTeams, triviaAnswered: false, gamePhase: 'TRIVIA',
-        currentTurnIndex: nextIdx, currentQuestionIndex: nextIdx % pool.length, attackModalOpen: false,
-      })
+      return
     }
-  }
 
-  function addFloat(teamId: number, text: string, color: string) {
-    const id = ++floatingId
-    set((s) => ({ floatingTexts: [...s.floatingTexts, { id, teamId, text, color }] }))
-    setTimeout(() => set((s) => ({ floatingTexts: s.floatingTexts.filter((f) => f.id !== id) })), 1800)
+    const nextIdx = currentTurnIndex + 1
+    const pool = questionsForRound(currentRound)
+
+    set({
+      teams: updatedTeams,
+      triviaAnswered: false,
+      gamePhase: 'TRIVIA',
+      currentTurnIndex: nextIdx,
+      currentQuestionIndex: nextIdx % pool.length,
+      attackModalOpen: false,
+    })
   }
 
   return {
@@ -100,31 +164,67 @@ export const useGameStore = create<GameStore>((set, get) => {
     floatingTexts: [],
     shakeTeamId: null,
     attackModalOpen: false,
+    attackCountsThisRound: {},
+    lastAttackedTargetId: null,
 
     setTeamNames: (names) =>
-      set({ teams: names.map((name, i) => ({ id: i + 1, name: name.trim() || `Nhóm ${i + 1}`, score: INITIAL_SCORE })) }),
+      set({
+        teams: names.map((name, i) => ({
+          id: i + 1,
+          name: name.trim() || `Nhóm ${i + 1}`,
+          score: INITIAL_SCORE,
+        })),
+      }),
 
-    startGame: () => set({ gamePhase: 'TRIVIA', currentRound: 1, currentTurnIndex: 0, currentQuestionIndex: 0, triviaAnswered: false }),
+    startGame: () =>
+      set({
+        gamePhase: 'TRIVIA',
+        currentRound: 1,
+        currentTurnIndex: 0,
+        currentQuestionIndex: 0,
+        triviaAnswered: false,
+        attackCountsThisRound: {},
+        lastAttackedTargetId: null,
+      }),
 
     submitAnswer: (isCorrect) => {
       const { teams, currentTurnIndex } = get()
       const team = teams[currentTurnIndex]
       if (!team) return
+
       if (isCorrect) {
-        const updated = teams.map((t) => t.id === team.id ? { ...t, prevScore: t.score, score: t.score + CORRECT_BONUS } : t)
+        const updated = teams.map((entry) =>
+          entry.id === team.id
+            ? { ...entry, prevScore: entry.score, score: entry.score + CORRECT_BONUS }
+            : entry
+        )
+
         addFloat(team.id, `+${CORRECT_BONUS} GDP`, '#4a9c5a')
         set({ teams: updated, triviaAnswered: true, gamePhase: 'ACTION' })
-      } else {
-        set({ triviaAnswered: false })
-        advanceTurnDirect(teams)
+        return
       }
+
+      set({ triviaAnswered: false })
+      advanceTurnDirect(teams)
     },
 
     executeBoost: () => {
-      const { teams, currentTurnIndex } = get()
-      const amount = rand(BOOST_MIN, BOOST_MAX)
+      const { teams, currentTurnIndex, currentRound } = get()
       const team = teams[currentTurnIndex]
-      const updated = teams.map((t) => t.id === team.id ? { ...t, prevScore: t.score, score: t.score + amount } : t)
+      if (!team) return
+
+      const [minBoost, maxBoost] = getBoostRange(currentRound)
+      const baseAmount = rand(minBoost, maxBoost)
+      const amount = isLowestTeam(team, teams)
+        ? Math.floor(baseAmount * LOWEST_TEAM_BOOST_MULTIPLIER)
+        : baseAmount
+
+      const updated = teams.map((entry) =>
+        entry.id === team.id
+          ? { ...entry, prevScore: entry.score, score: entry.score + amount }
+          : entry
+      )
+
       addFloat(team.id, `+${amount} GDP`, '#c8971e')
       set({ teams: updated })
       advanceTurnDirect(updated)
@@ -134,37 +234,114 @@ export const useGameStore = create<GameStore>((set, get) => {
     closeAttackModal: () => set({ attackModalOpen: false }),
 
     executeAttack: (targetId) => {
-      const { teams, currentTurnIndex } = get()
+      const {
+        teams,
+        currentTurnIndex,
+        currentRound,
+        attackCountsThisRound,
+        lastAttackedTargetId,
+      } = get()
+
       const attacker = teams[currentTurnIndex]
-      if (!attacker || attacker.score < ATTACK_COST) return
-      const damage = rand(ATTACK_MIN, ATTACK_MAX)
-      const updated = teams.map((t) => {
-        if (t.id === attacker.id) return { ...t, prevScore: t.score, score: t.score - ATTACK_COST }
-        if (t.id === targetId) return { ...t, prevScore: t.score, score: Math.max(0, t.score - damage) }
-        return t
+      const target = teams.find((team) => team.id === targetId)
+
+      if (!attacker || !target) return
+      if (attacker.id === target.id) return
+      if (attacker.score < ATTACK_COST) return
+      if (target.score <= 0) return
+      if (lastAttackedTargetId === targetId) return
+
+      const [minAttack, maxAttack] = getAttackRange(currentRound)
+      const baseDamage = rand(minAttack, maxAttack)
+
+      let multiplier = 1
+
+      if (target.score < attacker.score) {
+        multiplier *= ATTACK_LOWER_TARGET_MULTIPLIER
+      } else if (target.score > attacker.score) {
+        multiplier *= ATTACK_HIGHER_TARGET_MULTIPLIER
+      }
+
+      if (isLowestTeam(target, teams)) {
+        multiplier *= LOWEST_TEAM_DEFENSE_MULTIPLIER
+      }
+
+      let finalDamage = Math.floor(baseDamage * multiplier)
+
+      if ((attackCountsThisRound[target.id] ?? 0) >= 1) {
+        finalDamage = Math.floor(finalDamage * REPEATED_TARGET_DAMAGE_MULTIPLIER)
+      }
+
+      const updated = teams.map((team) => {
+        if (team.id === attacker.id) {
+          return {
+            ...team,
+            prevScore: team.score,
+            score: Math.max(0, team.score - ATTACK_COST),
+          }
+        }
+
+        if (team.id === target.id) {
+          return {
+            ...team,
+            prevScore: team.score,
+            score: Math.max(0, team.score - finalDamage),
+          }
+        }
+
+        return team
       })
+
       addFloat(attacker.id, `-${ATTACK_COST} GDP`, '#c8971e')
-      addFloat(targetId, `-${damage} GDP`, '#c0392b')
-      set({ shakeTeamId: targetId, attackModalOpen: false, teams: updated })
+      addFloat(target.id, `-${finalDamage} GDP`, '#c0392b')
+
+      set({
+        teams: updated,
+        shakeTeamId: target.id,
+        attackModalOpen: false,
+        attackCountsThisRound: {
+          ...attackCountsThisRound,
+          [target.id]: (attackCountsThisRound[target.id] ?? 0) + 1,
+        },
+        lastAttackedTargetId: target.id,
+      })
+
       setTimeout(() => set({ shakeTeamId: null }), 700)
       advanceTurnDirect(updated)
     },
 
-    // End-of-round leaderboard → next round
     nextRound: () =>
-      set((s) => ({
-        currentRound: s.currentRound + 1,
-        currentTurnIndex: 0, gamePhase: 'TRIVIA', triviaAnswered: false, currentQuestionIndex: 0,
+      set((state) => ({
+        currentRound: state.currentRound + 1,
+        currentTurnIndex: 0,
+        gamePhase: 'TRIVIA',
+        triviaAnswered: false,
+        currentQuestionIndex: 0,
+        attackCountsThisRound: {},
+        lastAttackedTargetId: null,
       })),
 
     resetGame: () =>
-      set({ teams: defaultTeams(), currentRound: 1, currentTurnIndex: 0, gamePhase: 'LANDING',
-        currentQuestionIndex: 0, triviaAnswered: false, floatingTexts: [], shakeTeamId: null,
-        attackModalOpen: false }),
+      set({
+        teams: defaultTeams(),
+        currentRound: 1,
+        currentTurnIndex: 0,
+        gamePhase: 'LANDING',
+        currentQuestionIndex: 0,
+        triviaAnswered: false,
+        floatingTexts: [],
+        shakeTeamId: null,
+        attackModalOpen: false,
+        attackCountsThisRound: {},
+        lastAttackedTargetId: null,
+      }),
 
     setPhase: (phase) => set({ gamePhase: phase }),
     addFloatingText: addFloat,
-    clearFloatingText: (id) => set((s) => ({ floatingTexts: s.floatingTexts.filter((f) => f.id !== id) })),
+    clearFloatingText: (id) =>
+      set((state) => ({
+        floatingTexts: state.floatingTexts.filter((entry) => entry.id !== id),
+      })),
     clearShake: () => set({ shakeTeamId: null }),
   }
 })

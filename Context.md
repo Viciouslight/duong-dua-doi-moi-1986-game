@@ -25,22 +25,38 @@
 
 ### A. Thiết lập ban đầu (Initial State):
 - Đội chơi: 6 Nhóm.
-- Điểm bắt đầu (Influence/GDP): `20 điểm`.
+- Điểm bắt đầu: `50 GDP`.
 - Tổng số vòng: 4 Vòng.
 
 ### B. Vòng lặp Game (Game Loop - 3 Phase):
 1. **Phase 1 (Trivia):** MC đặt câu hỏi từ Knowledge Base ở trên.
-   - Nếu trả lời ĐÚNG (`isCorrect == true`): Được quyền chọn Hành động ở Phase 2.
-   - Nếu SAI: Skip lượt hành động.
-2. **Phase 2 (Action):** Nhóm chọn 1 trong 2:
-   - **Option A (Đổi mới - Boost):** `+ Random(5, 10)` GDP cho chính mình.
-   - **Option B (Cạnh tranh - Attack):** `- Random(8, 15)` GDP của 1 đối thủ.
-3. **Phase 3 (Auto Growth):** Cuối mỗi vòng, TẤT CẢ các đội tự động được `+ 5 GDP`.
+   - Nếu trả lời ĐÚNG (`isCorrect == true`): `+10 GDP`, sau đó được quyền chọn Hành động ở Phase 2.
+   - Nếu SAI: không bị trừ điểm và mất lượt hành động.
+2. **Phase 2 (Action):** Nhóm trả lời đúng chọn 1 trong 2:
+   - **Option A (Đổi mới - Boost):**
+     - Vòng 1-3: `+ Random(12, 18) GDP`.
+     - Vòng 4: `+ Random(15, 22) GDP`.
+     - Nếu đội đang thuộc nhóm thấp điểm nhất ở thời điểm hành động, lượng boost cuối cùng được nhân `1.5` và làm tròn xuống.
+   - **Option B (Cạnh tranh - Attack):**
+     - Người tấn công luôn mất `8 GDP`.
+     - Mục tiêu nhận damage gốc:
+       - Vòng 1-3: `Random(15, 22) GDP`.
+       - Vòng 4: `Random(20, 28) GDP`.
+     - Modifier damage:
+       - Nếu mục tiêu thấp điểm hơn attacker: damage `x0.7`.
+       - Nếu mục tiêu cao điểm hơn attacker: damage `x1.2`.
+       - Nếu mục tiêu đang thuộc nhóm thấp điểm nhất: damage `x0.7`.
+       - Nếu mục tiêu đã bị tấn công ít nhất 1 lần trong cùng vòng: damage `x0.5`.
+     - Không được tự đánh mình, không được đánh đội có `score <= 0`, và không được đánh lại đúng mục tiêu của đòn tấn công hợp lệ ngay trước đó trong cùng vòng.
+3. **Phase 3 (Auto Growth):**
+   - Vòng 1-3: TẤT CẢ các đội tự động được `+6 GDP`.
+   - Vòng 4: TẤT CẢ các đội tự động được `+10 GDP`.
 
 ### C. Luật đặc biệt (Modifiers & Anti-Toxic):
 - **Focus Protection:** Nếu 1 đội bị tấn công từ lần thứ 2 trở đi trong 1 vòng, sát thương nhận vào giảm 50%.
-- **No Spamming:** Không được tấn công cùng 1 mục tiêu 2 lần liên tiếp.
-- **Round 4 (Bùng nổ):** Base Growth = `+10`, Boost = `+ Random(8, 15)`, Attack = `- Random(12, 20)`.
+- **No Spamming:** Không được tấn công cùng 1 mục tiêu ở 2 đòn hợp lệ liên tiếp trong cùng vòng.
+- **Lowest Team Protection:** Đội đang thấp điểm nhất được giảm thêm 30% damage khi bị tấn công.
+- **Round 4 (Bùng nổ):** Base Growth = `+10`, Boost = `+ Random(15, 22)`, Attack = `Random(20, 28)` trước modifier.
 
 ---
 
@@ -53,7 +69,7 @@
   - Hiệu ứng: Dùng Framer Motion để làm hiệu ứng điểm số nhảy số (counter effect) và hiệu ứng rung màn hình (shake) khi bị Attack.
 - **Components cần thiết:** - `Leaderboard`: Hiển thị thứ hạng 6 đội realtime.
   - `ActionPanel`: Form điều khiển cho Admin/MC nhập kết quả.
-  - `HistoryLog`: Hiển thị dòng sự kiện (VD: "Đội 1 đã mở cửa giao thương, +8 GDP").
+  - `HistoryLog`: Hiển thị dòng sự kiện (VD: "Đội 1 đã đổi mới thành công, +16 GDP").
   
 ## 8. Hiệu ứng Âm thanh (Sound Effects Logic)
 Cần tích hợp hệ thống phát âm thanh đơn giản (sử dụng `new Audio()`) khi tương tác:
@@ -61,6 +77,6 @@ Cần tích hợp hệ thống phát âm thanh đơn giản (sử dụng `new Au
 * **Triggers cần thiết:**
   - Khi MC chọn Đội trả lời ĐÚNG -> Play `correct.mp3`.
   - Khi MC chọn Đội trả lời SAI -> Play `wrong.mp3`.
-  - Khi xác nhận hành động Option A (Mở cửa giao thương) -> Play `boost.mp3`.
-  - Khi xác nhận hành động Option B (Gây lạm phát) -> Play `attack.mp3`.
+  - Khi xác nhận hành động Option A (Đổi mới) -> Play `boost.mp3`.
+  - Khi xác nhận hành động Option B (Cạnh tranh) -> Play `attack.mp3`.
 * LƯU Ý CHO COPILOT: Hãy tạo một custom hook hoặc một helper function `playSound(soundName)` để tái sử dụng ở nhiều component mà không bị lỗi trên trình duyệt (Handle DOM Exception nếu user chưa tương tác với document).

@@ -106,7 +106,7 @@ src/
     │   ├── LandingScreen.tsx    ← Màn hình chờ (LANDING phase)
     │   ├── SetupScreen.tsx      ← Nhập tên 6 nhóm (SETUP phase)
     │   ├── TriviaScreen.tsx     ← Câu hỏi + timer (TRIVIA phase)
-    │   ├── ActionScreen.tsx     ← MỞ CỬA / LẠM PHÁT (ACTION phase)
+    │   ├── ActionScreen.tsx     ← ĐỔI MỚI / CẠNH TRANH (ACTION phase)
     │   ├── LeaderboardScreen.tsx ← Bảng xếp hạng vòng (LEADERBOARD phase)
     │   └── VictoryScreen.tsx    ← Màn hình chiến thắng (VICTORY phase)
     └── ui/
@@ -137,15 +137,29 @@ LANDING → SETUP → TRIVIA → ACTION → (next team TRIVIA)
 - **Sai:** Không thay đổi điểm → chuyển sang nhóm tiếp theo (`TRIVIA`)
 
 #### `ACTION` Phase
-- **MỞ CỬA (Boost):** `+Random(10, 15) GDP` cho team hiện tại → next turn
-- **LẠM PHÁT (Attack):**
-  - Cost: `-5 GDP` từ attacker
-  - Effect: `-Random(10, 15) GDP` từ target
-  - Disabled nếu `attacker.score < 5`
+- **ĐỔI MỚI (Boost):**
+  - Vòng 1-3: `+Random(12, 18) GDP`
+  - Vòng 4: `+Random(15, 22) GDP`
+  - Nếu team hiện tại đang thuộc nhóm thấp điểm nhất, lượng boost cuối cùng được nhân `1.5` và làm tròn xuống
+- **CẠNH TRANH (Attack):**
+  - Cost: `-8 GDP` từ attacker
+  - Damage gốc lên target:
+    - Vòng 1-3: `Random(15, 22) GDP`
+    - Vòng 4: `Random(20, 28) GDP`
+  - Modifier damage:
+    - Target thấp điểm hơn attacker: `x0.7`
+    - Target cao điểm hơn attacker: `x1.2`
+    - Target đang thuộc nhóm thấp điểm nhất: `x0.7`
+    - Target đã bị tấn công ít nhất 1 lần trong vòng: `x0.5`
+  - Disabled nếu `attacker.score < 8`
+  - Không được đánh lại đúng target của đòn hợp lệ ngay trước đó trong cùng vòng
+  - Không được chọn target có `score <= 0`
   - MC chọn target từ modal danh sách teams
 
 #### End of Round
-- Auto-growth: `+5 GDP` cho tất cả teams
+- Auto-growth:
+  - Vòng 1-3: `+6 GDP`
+  - Vòng 4: `+10 GDP`
 - Chuyển sang `LEADERBOARD`
 
 #### `LEADERBOARD` Phase  
@@ -170,7 +184,7 @@ LANDING → SETUP → TRIVIA → ACTION → (next team TRIVIA)
 interface Team {
   id: number       // 1-6
   name: string     // Tên nhóm (nhập ở SetupScreen)
-  score: number    // Điểm hiện tại (bắt đầu: 20)
+  score: number    // Điểm hiện tại (bắt đầu: 50)
   prevScore?: number  // Điểm trước đó (cho animation)
 }
 
@@ -186,15 +200,17 @@ interface GameStore {
   floatingTexts: FloatingText[]  // "+10 GDP" pop-up animations
   shakeTeamId: number | null     // screen shake khi bị attack
   attackModalOpen: boolean
+  attackCountsThisRound: Record<number, number>
+  lastAttackedTargetId: number | null
 
   // Actions
   setTeamNames(names: string[]): void
   startGame(): void
   submitAnswer(isCorrect: boolean): void   // ← TRIVIA: đúng/sai
-  executeBoost(): void                      // ← ACTION: MỞ CỬA
+  executeBoost(): void                      // ← ACTION: ĐỔI MỚI
   openAttackModal(): void
   closeAttackModal(): void
-  executeAttack(targetId: number): void    // ← ACTION: LẠM PHÁT
+  executeAttack(targetId: number): void    // ← ACTION: CẠNH TRANH
   nextRound(): void
   resetGame(): void
   setPhase(phase: GamePhase): void
@@ -204,15 +220,23 @@ interface GameStore {
 
 ### Scoring Constants
 ```typescript
-const INITIAL_SCORE = 20
-const TOTAL_ROUNDS  = 4
-const AUTO_GROWTH   = 5    // cuối mỗi vòng, tất cả +5
-const CORRECT_BONUS = 10   // trả lời đúng
-const BOOST_MIN     = 10
-const BOOST_MAX     = 15
-const ATTACK_COST   = 5    // chi phí tấn công (trừ attacker)
-const ATTACK_MIN    = 10
-const ATTACK_MAX    = 15
+const INITIAL_SCORE = 50
+const TOTAL_ROUNDS = 4
+const CORRECT_BONUS = 10
+
+const BOOST_MIN_R1_TO_R3 = 12
+const BOOST_MAX_R1_TO_R3 = 18
+const BOOST_MIN_R4 = 15
+const BOOST_MAX_R4 = 22
+
+const ATTACK_COST = 8
+const ATTACK_MIN_R1_TO_R3 = 15
+const ATTACK_MAX_R1_TO_R3 = 22
+const ATTACK_MIN_R4 = 20
+const ATTACK_MAX_R4 = 28
+
+const GROWTH_R1_TO_R3 = 6
+const GROWTH_R4 = 10
 ```
 
 ---
@@ -266,8 +290,8 @@ npm run start
 - [x] Zustand store với full game logic
 - [x] 5 game screens (Landing, Setup, Trivia, Action, Leaderboard, Victory)
 - [x] 24 câu hỏi lịch sử thật theo 4 vòng
-- [x] Scoring logic: +10 correct, +10-15 boost, -5 cost / -10-15 attack
-- [x] Auto-growth +5 cuối vòng
+- [x] Scoring logic: +10 correct, boost theo round, -8 cost / attack theo round với anti-focus + anti-spam
+- [x] Auto-growth theo round: +6 ở vòng 1-3, +10 ở vòng 4
 - [x] MiniLeaderboard sidebar (live, auto-sort, Framer Motion layout animation)
 - [x] LeaderboardScreen với AnimatePresence row reordering
 - [x] VictoryScreen với confetti + podium + historical quote

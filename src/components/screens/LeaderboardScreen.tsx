@@ -79,7 +79,7 @@ export default function LeaderboardScreen() {
                     {team.name}
                   </span>
 
-                  {/* Điểm GDP — nổi bật */}
+                  {/* Điểm GDP - nổi bật */}
                   <motion.span key={team.score} className="font-mono font-black tabular-nums"
                     style={{ fontSize: 'clamp(26px, 3vw, 36px)', color: scoreColor, letterSpacing: '-0.02em' }}
                     animate={{ scale: [1.18, 1] }} transition={{ duration: 0.35 }}>

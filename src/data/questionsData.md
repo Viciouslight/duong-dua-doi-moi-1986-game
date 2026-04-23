@@ -16,9 +16,26 @@ Refactor the current project based on the following context.
 
    -CorrectTriviaAnswer:`+10 GDP` immediately.
 
-   -BoostAction:`+ Random(10, 15) GDP`.
+   -BoostAction: Round 1-3 `+ Random(12, 18) GDP`, Round 4 `+ Random(15, 22) GDP`.
 
-   -AttackAction:Cost `-5 GDP` to attacker,Deduct `- Random(10, 15) GDP`from target.
+   -LowestTeamBoost: If the acting team is currently tied for lowest score, final boost is multiplied by `1.5` and rounded down.
+
+   -AttackAction: Cost `-8 GDP` to attacker.
+
+   -AttackDamage: Round 1-3 `- Random(15, 22) GDP`, Round 4 `- Random(20, 28) GDP` before modifiers.
+
+   -AttackModifiers:
+    -Target lower score than attacker: damage `x0.7`.
+    -Target higher score than attacker: damage `x1.2`.
+    -Target is currently tied for lowest score: damage `x0.7`.
+    -Target has already been attacked at least once this round: damage `x0.5`.
+
+   -AttackRestrictions:
+    -Cannot attack yourself.
+    -Cannot attack a team with `score <= 0`.
+    -Cannot attack the same target as the immediately previous successful attack in the same round.
+
+   -RoundGrowth: Round 1-3 `+6 GDP` to all teams, Round 4 `+10 GDP`.
 
 2.**UIPolishing:**
 
