@@ -19,50 +19,72 @@
 | Layer | Technology |
 |---|---|
 | Framework | **Next.js 15** (App Router, TypeScript) |
-| Styling | **Tailwind CSS v4** + Custom CSS (globals.css) |
-| Animation | **Framer Motion** |
+| Styling | **Tailwind CSS v4** + Custom CSS tokens (globals.css) |
+| Animation | **Framer Motion** (spring physics, layout transitions, AnimatePresence) |
 | State | **Zustand** (global store, client-only) |
-| Icons | **Lucide React** |
-| Fonts | Public Sans (stamps), Inter (terminal), Newsreader (documents) |
-| Audio | HTML5 Audio API (placeholder — user sẽ thêm MP3) |
+| Icons | **@phosphor-icons/react** (duotone weight) |
+| Fonts | **Geist Sans** (display/body) + **Geist Mono** (data/terminal) — via `geist` npm package |
+| Audio | HTML5 Audio API (placeholder — user cần thêm MP3 vào `public/sounds/`) |
 
 ---
 
 ## 🎨 Design System
 
-Aesthetic: **Retro-Bureaucratic + CRT Terminal** (1986 Vietnam government office + early computer terminal).
+### Aesthetic Philosophy
+**Retro-Bureaucratic CRT Terminal** — 1986 Vietnam government office meets early computer terminal.
+Áp dụng theo `SKILL.md` (d:\MyProject\Rules & Skills\UI Skill\taste-skill):
+- `DESIGN_VARIANCE: 8` → Asymmetric split-screen layouts, NOT centered
+- `MOTION_INTENSITY: 6` → Framer Motion spring physics, staggered reveals
+- `VISUAL_DENSITY: 5` → Clean data rows with dividers, minimal card boxing
 
-### Color Palette
+### CSS Design Tokens (`globals.css`)
+```css
+/* Off-blacks (NEVER pure #000 — taste-skill Rule: NO Pure Black) */
+--bg-base:    #0a0a0b   /* root background */
+--bg-panel:   #111113   /* sidebars, headers */
+--bg-surface: #18181b   /* cards, inputs */
+--bg-raised:  #232326   /* elevated elements */
+--bg-hover:   #2c2c30   /* hover states */
+
+/* Accent — deep rose red, desaturated (taste-skill: max 1 accent, sat <80%) */
+--accent:       #c0392b
+--accent-hover: #e74c3c
+
+/* Data colors (desaturated) */
+--data-green: #4ade80   /* scores, active, OPTIMAL */
+--data-amber: #f59e0b   /* resources, boost, STABLE */
+--data-red:   #f87171   /* attacks, CRITICAL */
+
+/* Paper card */
+--paper-bg:   #e8dcc8   /* dossier card background */
 ```
---color-void:          #0e0e0e   (pure black background)
---color-surface:       #141313   (main app background)
---color-surface-mid:   #201f1f   (panels, sidebar bg)
---color-surface-high:  #2a2a2a   (cards, raised elements)
---color-paper:         #D9C5A3   (dossier/document card background)
---color-red:           #B22222   (official red — buttons, accents)
---color-red-bright:    #e02020   (hover/active red)
---color-crt-green:     #32CD32   (CRT terminal green — scores, active)
---color-amber:         #FFB000   (amber glow — boost, resources)
---color-text:          #e5e2e1   (primary text)
---color-text-dim:      #c5c6ca   (secondary text)
---color-text-muted:    #8f9194   (labels, hints)
-```
 
-### Typography Rules
-- `font-stamp` → Public Sans 900, uppercase, letter-spacing wide (headers, buttons)
-- `font-terminal` → Inter 500, uppercase, monospace-feel (labels, system text)
-- `font-serif` → Newsreader (question text on paper cards)
-- `font-mono` → Courier New, tabular-nums (scores, counters)
-- `font-document` → Newsreader (document body text)
+### Typography Rules (taste-skill §3 Rule 1)
+- **Display/UI:** `Geist Sans` — `font-black tracking-tight` for headlines
+- **Data/Scores:** `Geist Mono` — always `tabular-nums` for numbers
+- **Labels:** `.font-label` → `font-mono text-[10px] uppercase tracking-[0.14em] text-muted`
+- **BANNED:** Inter font (explicit ban in taste-skill), Serif fonts on dashboards
 
-### UI Effects
-- **CRT Scanlines:** `div.crt-overlay` (fixed, z-9999, CSS repeating-linear-gradient)
-- **Film Grain:** `div.grain-overlay` (fixed, z-9998, SVG noise texture)
-- **Glassmorphism:** `bg-black/55 backdrop-blur-20px border-white/8` for sidebars/modals
-- **Paper cards:** `background: linear-gradient(145deg, #d9c5a3, #c8b48e)` + SVG noise texture overlay
-- **Neon glow:** `text-shadow: 0 0 8px rgba(color, 0.7)` for CRT green and amber elements
-- **CRT glow class:** `.crt-glow` applies green text shadow
-- **Amber glow class:** `.amber-glow` applies amber text shadow
+### UI Component Patterns
+- **Glassmorphism (Liquid Glass):** `backdrop-blur(24px) + border-white/10 + inset shadow` — simulates physical edge refraction (NOT just backdrop-blur)
+- **Paper dossier:** `linear-gradient(160deg, #ece0c8, #ddd0b4)` + tinted box-shadow (no neon)
+- **Buttons:** Tinted `inset box-shadow` only — **NO outer glow box-shadows** (banned)
+- **Sidebar:** No card boxes — `divide-y border-subtle` only (DASHBOARD HARDENING rule)
+- **Leaderboard table:** `divide-y` rows, `borderLeft accent` for rank 1 — NOT cards
+- **Magnetic CTA:** `useMotionValue + useSpring` on LandingScreen (never useState for hover)
+
+### What Was FIXED vs Before
+| Before (bad) | After (taste-skill compliant) |
+|---|---|
+| Centered everything (anti-pattern) | Asymmetric 55/45 split-screen |
+| Inter font | Geist Sans + Geist Mono |
+| `box-shadow: 0 0 20px neon-color` glows | Tinted `inset` shadows only |
+| Neon `.crt-glow` text-shadow everywhere | Subtle `--data-green` color only |
+| Serif font for question text | Geist Sans (sans-serif on dashboards) |
+| Card boxes wrapping every data section | `divide-y` + negative space |
+| `h-screen` (iOS Safari bug) | `min-h-[100dvh]` |
+| Emojis in UI | Phosphor icons only |
+| Generic Lucide user SVG avatar | Initials-based styled div |
 
 ---
 
@@ -238,7 +260,7 @@ npm run start
 
 ---
 
-## 📋 Current Status (as of 2026-04-23)
+## 📋 Current Status (as of 2026-04-23 — UI Overhaul Complete)
 
 ### ✅ Completed
 - [x] Zustand store với full game logic

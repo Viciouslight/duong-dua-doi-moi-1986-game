@@ -1,219 +1,137 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useState, memo } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useGameStore } from '@/store/gameStore'
+import { playSound } from '@/lib/audio'
 
-// Simple CSS confetti using random divs
-function Confetti() {
-  const pieces = Array.from({ length: 60 }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    delay: Math.random() * 3,
-    duration: 2.5 + Math.random() * 2,
-    color: ['#32CD32', '#FFB000', '#B22222', '#D9C5A3', '#ff6464'][Math.floor(Math.random() * 5)],
-    size: 6 + Math.random() * 8,
-    rotate: Math.random() * 360,
-  }))
-
+const Confetti = memo(function Confetti({ i }: { i: number }) {
+  const colors = ['#B22222', '#c8971e', '#4a9c5a', '#D9C5A3', '#8b5a2b']
+  const color = colors[i % colors.length]
+  const x = (i * 11 + 5) % 100
+  const dur = 2.4 + (i % 6) * 0.4
+  const size = 6 + (i % 5)
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-20">
-      {pieces.map((p) => (
-        <motion.div
-          key={p.id}
-          className="absolute rounded-sm"
-          style={{
-            left: `${p.x}%`,
-            top: '-20px',
-            width: p.size,
-            height: p.size,
-            background: p.color,
-            borderRadius: Math.random() > 0.5 ? '50%' : '2px',
-          }}
-          animate={{
-            y: ['0vh', '110vh'],
-            rotate: [p.rotate, p.rotate + 360 * (Math.random() > 0.5 ? 1 : -1)],
-            opacity: [1, 1, 0],
-          }}
-          transition={{
-            duration: p.duration,
-            delay: p.delay,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        />
-      ))}
-    </div>
+    <motion.div className="absolute pointer-events-none"
+      style={{ left: `${x}%`, top: -20, width: size, height: size, background: color, borderRadius: i % 3 === 0 ? '50%' : 2, opacity: 0.9 }}
+      animate={{ y: '110vh', rotate: i % 2 ? [0, 360] : [0, -360], opacity: [0.9, 0.9, 0] }}
+      transition={{ duration: dur, delay: (i * 0.18) % 3.5, repeat: Infinity, ease: 'linear' }} />
   )
-}
+})
+
+const MEDALS = ['🥇', '🥈', '🥉']
 
 export default function VictoryScreen() {
   const { teams, resetGame } = useGameStore()
   const sorted = [...teams].sort((a, b) => b.score - a.score)
   const winner = sorted[0]
-  const [showDetails, setShowDetails] = useState(false)
+  const [showTable, setShowTable] = useState(false)
 
   useEffect(() => {
-    const t = setTimeout(() => setShowDetails(true), 1600)
+    playSound('victory', 0.5)
+    const t = setTimeout(() => setShowTable(true), 1200)
     return () => clearTimeout(t)
   }, [])
 
   return (
-    <div
-      className="min-h-screen relative flex flex-col items-center justify-center px-6 py-12 overflow-hidden"
-      style={{ background: 'var(--color-void)' }}
-    >
-      <Confetti />
+    <div className="relative min-h-[100dvh] flex flex-col items-center justify-center px-8 py-12 overflow-hidden"
+      style={{ background: 'var(--bg-ink)' }}>
+      <div className="grain" />
+      <div className="lamp-light" />
+      <div className="fixed inset-0 pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse 65% 55% at 50% 50%, rgba(160,90,30,0.22) 0%, transparent 70%)' }} />
 
-      {/* Background radial glow */}
-      <div
-        className="fixed inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(50,205,50,0.08) 0%, transparent 70%)',
-        }}
-      />
+      {/* Confetti */}
+      <div className="fixed inset-0 z-20 pointer-events-none overflow-hidden">
+        {Array.from({ length: 55 }, (_, i) => <Confetti key={i} i={i} />)}
+      </div>
 
-      <div className="relative z-10 flex flex-col items-center text-center max-w-2xl w-full">
+      <div className="relative z-10 w-full max-w-3xl">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
 
-        {/* Status label */}
-        <motion.p
-          className="font-terminal text-xs mb-4"
-          style={{ color: 'var(--color-text-muted)' }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-        >
-          GAME_OVER // SECTOR 1986 // FINAL_RESULTS
-        </motion.p>
-
-        {/* VICTORY stamp */}
-        <motion.div
-          className="stamp-border px-10 py-4 mb-8"
-          initial={{ opacity: 0, scale: 0.8, rotate: -2 }}
-          animate={{ opacity: 1, scale: 1, rotate: -0.5 }}
-          transition={{ delay: 0.5, type: 'spring', stiffness: 200 }}
-        >
-          <h2 className="font-stamp text-4xl md:text-5xl" style={{ color: 'var(--color-red-bright)' }}>
-            ĐẠI HỘI ĐÃ KẾT THÚC
-          </h2>
-        </motion.div>
-
-        {/* Winner name */}
-        <motion.div
-          className="mb-8"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-        >
-          <p className="font-terminal text-sm mb-3" style={{ color: 'var(--color-text-muted)' }}>
-            🏆 WINNER — UNIT IDENTIFIER
+          {/* Label */}
+          <p className="label text-center mb-6" style={{ letterSpacing: '0.24em', fontSize: '12px' }}>
+            KẾT THÚC CUỘC ĐUA · TỔNG KẾT ĐIỂM
           </p>
-          <motion.h1
-            className="font-stamp crt-glow"
-            style={{ fontSize: 'clamp(40px, 8vw, 80px)', lineHeight: 1.1 }}
-            animate={{
-              textShadow: [
-                '0 0 8px rgba(50,205,50,0.7), 0 0 24px rgba(50,205,50,0.35)',
-                '0 0 16px rgba(50,205,50,1), 0 0 48px rgba(50,205,50,0.5)',
-                '0 0 8px rgba(50,205,50,0.7), 0 0 24px rgba(50,205,50,0.35)',
-              ],
-            }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            {winner?.name.toUpperCase() ?? '—'}
-          </motion.h1>
-          <p className="font-stamp text-2xl amber-glow mt-2">{winner?.score} GDP</p>
+
+          {/* Winner announcement */}
+          <div className="text-center mb-8">
+            <p className="font-ui font-bold mb-2" style={{ fontSize: '18px', color: 'var(--text-dim)', letterSpacing: '0.06em' }}>
+              ĐỘI CHIẾN THẮNG
+            </p>
+            <div className="red-frame inline-block mb-5">
+              <motion.h1 className="font-ui font-black uppercase"
+                style={{ fontSize: 'clamp(40px, 6vw, 72px)', color: '#e8340a', letterSpacing: '0.04em', lineHeight: 1.1 }}
+                animate={{ opacity: [0.8, 1, 0.8] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}>
+                {winner?.name.toUpperCase() ?? '—'}
+              </motion.h1>
+            </div>
+            <p className="font-mono font-black tabular-nums" style={{ fontSize: '52px', color: 'var(--score-up)', display: 'block', lineHeight: 1 }}>
+              {winner?.score}
+              <span className="font-ui font-bold" style={{ fontSize: '22px', marginLeft: 8, color: 'var(--text-dim)' }}>GDP</span>
+            </p>
+          </div>
+
+          {/* Trích dẫn */}
+          <div className="mb-8 mx-auto max-w-xl px-6 py-4"
+            style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid var(--border)', borderLeft: '3px solid var(--red)' }}>
+            <p className="font-serif italic" style={{ fontSize: '18px', color: 'var(--text-dim)', lineHeight: 1.7 }}>
+              "Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật."
+            </p>
+            <p className="label mt-2" style={{ fontSize: '10px' }}>Đại hội VI · Tháng 12 · 1986</p>
+          </div>
+
+          {/* Chơi lại */}
+          <div className="flex justify-center mb-10">
+            <motion.button className="btn-primary" style={{ fontSize: '17px', padding: '16px 44px' }}
+              onClick={() => { playSound('tick'); resetGame() }} whileTap={{ scale: 0.97 }}>
+              ▶ CHƠI LẠI
+            </motion.button>
+          </div>
         </motion.div>
 
-        {/* Podium — top 3 */}
-        {showDetails && (
-          <motion.div
-            className="w-full flex justify-center gap-4 mb-10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            {sorted.slice(0, 3).map((team, i) => {
-              const medals = ['🥇', '🥈', '🥉']
-              const heights = ['h-28', 'h-20', 'h-16']
-              return (
-                <div
-                  key={team.id}
-                  className="flex flex-col items-center gap-2 px-6 py-4"
-                  style={{
-                    background: i === 0 ? 'rgba(50,205,50,0.1)' : 'var(--color-surface-high)',
-                    border: `1px solid ${i === 0 ? 'rgba(50,205,50,0.3)' : 'rgba(255,255,255,0.08)'}`,
-                    minWidth: '140px',
-                  }}
-                >
-                  <span className="text-3xl">{medals[i]}</span>
-                  <span className="font-stamp text-xs" style={{ color: 'var(--color-text)' }}>
-                    {team.name}
-                  </span>
-                  <span className="font-terminal text-sm crt-glow">{team.score} GDP</span>
+        {/* Bảng xếp hạng cuối — xuất hiện sau */}
+        <AnimatePresence>
+          {showTable && (
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+              <p className="label text-center mb-5" style={{ letterSpacing: '0.2em', fontSize: '11px' }}>
+                KẾT QUẢ TOÀN BỘ CÁC ĐỘI
+              </p>
+              <div style={{ border: '1px solid var(--border)', background: 'var(--bg-panel)', overflow: 'hidden' }}>
+                {/* Header */}
+                <div className="grid px-6 py-3"
+                  style={{ gridTemplateColumns: '56px 1fr 120px', background: 'var(--bg-surface)', borderBottom: '1px solid var(--border)' }}>
+                  {['#', 'TÊN ĐỘI', 'ĐIỂM GDP'].map(h => (
+                    <span key={h} className="label" style={{ fontSize: '10px' }}>{h}</span>
+                  ))}
                 </div>
-              )
-            })}
-          </motion.div>
-        )}
-
-        {/* Full ranking */}
-        {showDetails && (
-          <motion.div
-            className="w-full max-w-md mb-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            style={{ background: 'var(--color-surface-mid)', border: '1px solid rgba(255,255,255,0.07)' }}
-          >
-            {sorted.map((team, i) => (
-              <div
-                key={team.id}
-                className="flex justify-between items-center px-5 py-3 border-b"
-                style={{ borderColor: 'rgba(255,255,255,0.05)' }}
-              >
-                <span className="font-terminal text-xs w-8" style={{ color: 'var(--color-text-muted)' }}>
-                  #{i + 1}
-                </span>
-                <span className="font-document text-sm flex-1 text-left" style={{ color: 'var(--color-text)' }}>
-                  {team.name}
-                </span>
-                <span className="font-terminal text-sm" style={{ color: i === 0 ? 'var(--color-crt-green)' : 'var(--color-amber)' }}>
-                  {team.score}
-                </span>
+                {sorted.map((team, i) => (
+                  <motion.div key={team.id}
+                    className="grid items-center px-6"
+                    style={{
+                      gridTemplateColumns: '56px 1fr 120px',
+                      padding: '18px 24px',
+                      borderBottom: i < sorted.length - 1 ? '1px solid var(--border)' : 'none',
+                      background: i === 0 ? 'rgba(178,34,34,0.07)' : 'transparent',
+                      borderLeft: i === 0 ? '4px solid var(--red)' : '4px solid transparent',
+                    }}
+                    initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }}>
+                    <span className="font-ui font-black" style={{ fontSize: '22px' }}>
+                      {MEDALS[i] ?? String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="font-ui font-bold" style={{ fontSize: 'clamp(20px, 2.4vw, 26px)', color: 'var(--text)' }}>
+                      {team.name}
+                    </span>
+                    <span className="font-mono font-black tabular-nums"
+                      style={{ fontSize: 'clamp(22px, 2.6vw, 30px)', color: i === 0 ? 'var(--score-up)' : 'var(--text-dim)' }}>
+                      {team.score}
+                    </span>
+                  </motion.div>
+                ))}
               </div>
-            ))}
-          </motion.div>
-        )}
-
-        {/* Historical quote */}
-        <motion.blockquote
-          className="font-document italic text-center max-w-md mb-8 text-sm leading-relaxed"
-          style={{ color: 'var(--color-text-dim)', borderLeft: '2px solid var(--color-red)', paddingLeft: '16px', textAlign: 'left' }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2 }}
-        >
-          &ldquo;Nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật.&rdquo;
-          <br /><span className="font-terminal text-xs not-italic" style={{ color: 'var(--color-text-muted)' }}>— Đại hội VI, 1986</span>
-        </motion.blockquote>
-
-        <motion.button
-          onClick={resetGame}
-          className="px-12 py-3 font-stamp text-sm tracking-widest cursor-pointer"
-          style={{
-            background: 'var(--color-red)',
-            border: '2px solid var(--color-red-bright)',
-            color: '#fff',
-            boxShadow: '0 0 20px rgba(178,34,34,0.4), 4px 4px 0 rgba(0,0,0,0.5)',
-          }}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.2 }}
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.96 }}
-        >
-          🔄 REPLAY GAME
-        </motion.button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   )
